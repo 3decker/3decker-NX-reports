@@ -106,6 +106,7 @@ def parse(issues):
             "device": r.get("device", "?"), "app": r.get("app", "?"), "fps_avg": num(r.get("fps_avg")), "fps_low1": num(r.get("fps_low1")),
             "drops": num(r.get("drops")), "thermal": r.get("thermal", ""), "crash": r.get("crash_id") or r.get("crash_kind") or r.get("crash_cause"),
             "crash_cause": r.get("crash_cause", ""), "settings": r.get("settings", ""), "what": what_happened(i.get("body")),
+            "settings_code": r.get("settings_code", ""),
         })
     return reps
 
@@ -198,15 +199,52 @@ def summary(reps, days):
     return "\n".join(L)
 
 
+GAME_ID = re.compile(r"\(([0-9A-Fa-f]{16})\)")
+CODE = re.compile(r"^3DNX1\.[A-Za-z0-9_-]{4,2000}$")
+
+
+def community(reps, least=2):
+    """For each game and GPU, the settings code that `least` or more "works" reports of 4-5 stars used (the most common one): the app's "Works well for
+    N players with your GPU" (CommunitySettings.java). A code is only passed on when its title ID is the report's game."""
+    import base64
+    from collections import Counter, defaultdict
+    by = defaultdict(lambda: defaultdict(list))
+    for r in reps:
+        code, m = r.get("settings_code") or "", GAME_ID.search(r.get("game") or "")
+        if r["category"] != "works" or (r["rating"] or 0) < 4 or not m or not CODE.match(code) or not r.get("gpu") or r["gpu"] == "?":
+            continue
+        gid = m.group(1).upper()
+        try:
+            body = base64.urlsafe_b64decode(code[6:] + "=" * (-len(code[6:]) % 4)).decode("utf-8")
+        except Exception:
+            continue
+        if not body.upper().startswith(gid + "|"):
+            continue
+        by[gid][r["gpu"]].append((code, r["rating"]))
+    out = {}
+    for gid, gpus in by.items():
+        for gpu, l in gpus.items():
+            code, n = Counter(c for c, _ in l).most_common(1)[0]
+            if n < least:
+                continue
+            stars = sum(s for c, s in l if c == code) / n
+            out.setdefault(gid, {})[gpu] = {"code": code, "reports": n, "stars": round(stars, 2)}
+    return {"format": 1, "games": out}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--out")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--community", help="also write the settings that work for others (community.json) from a year of reports, to this path")
     ap.add_argument("--from-file", help="a JSON list of issues (the API's shape), instead of asking GitHub (for tests)")
     a = ap.parse_args()
     issues = json.load(open(a.from_file, encoding="utf-8")) if a.from_file else fetch(a.days)
     reps = parse(issues)
+    if a.community:
+        year = parse(json.load(open(a.from_file, encoding="utf-8")) if a.from_file else fetch(365))
+        open(a.community, "w", encoding="utf-8", newline="\n").write(json.dumps(community(year), ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     text = json.dumps(reps, ensure_ascii=False, indent=1) if a.json else summary(reps, a.days)
     if a.out:
         open(a.out, "w", encoding="utf-8", newline="\n").write(text + "\n")
