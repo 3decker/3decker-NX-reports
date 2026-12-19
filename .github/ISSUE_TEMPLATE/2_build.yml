@@ -1,0 +1,24 @@
+name: "No compiló / It did not build or import"
+description: "El juego no compiló o no se pudo importar."
+labels: ["build"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Español:** la app 3decker-NX ya llenó los datos de abajo. Solo escribe qué pasó (si quieres) y toca el botón verde **Create** al final de la página.
+        **English:** the 3decker-NX app already filled in the data below. Just say what happened (optional) and press the green **Create** button at the bottom.
+  - type: textarea
+    id: report
+    attributes:
+      label: "Datos del reporte (los llenó la app) / Report data (filled in by the app)"
+      description: "No lo cambies, así el resumen semanal lo puede leer. / Please do not change it, so the weekly summary can read it."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "¿Qué pasó? / What happened?"
+      description: "Opcional. Por ejemplo: en qué parte del juego, qué hiciste justo antes. / Optional. For example: where in the game, what you did just before."
+    validations:
+      required: false

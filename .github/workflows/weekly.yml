@@ -1,0 +1,23 @@
+name: Resumen semanal
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # every Monday, 13:00 UTC
+  workflow_dispatch: {}
+permissions:
+  issues: write
+  contents: read
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the summary
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/weekly.py --days 7 --out summary.md
+      - name: Open it as an issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create resumen --color 5319e7 --description "Resumen semanal" 2>/dev/null || true
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Resumen semanal $(date -u +%Y-%m-%d)" --label resumen --body-file summary.md
