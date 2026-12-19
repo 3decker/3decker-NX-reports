@@ -129,7 +129,7 @@ def summary(reps, days):
         L += ["No llegaron reportes esta semana."]
         return "\n".join(L)
     cats = Counter(r["category"] for r in reps)
-    L += [f"**{len(reps)} reportes**, calificación media **{f1(avg(r['rating'] for r in reps), ' ★')}**.", "",
+    L += [f"**{len(reps)} {'reporte' if len(reps) == 1 else 'reportes'}**, calificación media **{f1(avg(r['rating'] for r in reps), ' ★')}**.", "",
           "| Categoría | Reportes |", "|---|---|"]
     for k, name in CATEGORIES.items():
         if cats.get(k):
