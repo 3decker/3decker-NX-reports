@@ -79,7 +79,7 @@ def what_happened(body):
         return ""
     parts = re.split(r"^### .*$", body, flags=re.M)
     if len(parts) >= 3:
-        t = parts[2].strip()
+        t = re.split(r"^---$", parts[2], flags=re.M)[0].strip()   # the Worker's "Sent from the app" line is not the player's
         if t and t != "_No response_":
             return " ".join(t.split())[:160]
     return ""
