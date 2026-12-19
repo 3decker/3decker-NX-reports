@@ -48,6 +48,8 @@ def fetch(days):
         for i in batch:
             if "pull_request" in i:
                 continue
+            if i.get("state_reason") == "not_planned":   # closed as junk or a test: not counted
+                continue
             if SUMMARY_LABEL in [l["name"] for l in i.get("labels", [])]:
                 continue
             created = dt.datetime.strptime(i["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
