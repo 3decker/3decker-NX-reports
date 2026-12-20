@@ -34,7 +34,12 @@ export default {
     if ((url.pathname === "/compat" || url.pathname === "/compatibilidad" || url.pathname === "/compatibilidade") && req.method === "GET")
       return compatPage(req, env, ctx, url.pathname === "/compatibilidad" && !url.searchParams.get("lang") ? "es" : url.pathname === "/compatibilidade" && !url.searchParams.get("lang") ? "pt" : pickLang(req, url));
     if (url.pathname === "/ask" && req.method === "POST") return ask(req, env);
-    if (url.pathname === "/followup" && req.method === "GET") return followupGet(req, env, ctx, url);
+    if (url.pathname === "/followup" && req.method === "GET") return followupGet(req, env, ctx, url.searchParams.get("r"));   // 1.5.4's apps
+    if (url.pathname === "/followup/check" && req.method === "POST") {   // 1.5.5+: the keys in the body, not in a URL that logs keep
+      if (Number(req.headers.get("content-length") || 0) > 4000) return json({ error: "too big" }, 413);
+      let d; try { d = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+      return followupGet(req, env, ctx, Array.isArray(d.r) ? d.r.join(",") : d.r);
+    }
     if (url.pathname === "/followup" && req.method === "POST") return followupPost(req, env);
     if (url.pathname !== "/report" || req.method !== "POST") return json({ error: "not found" }, 404);
     if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);
@@ -57,9 +62,11 @@ export default {
     if (limited) return json({ error: "limit", message: limited }, 429);
     if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
 
+    let contact = "";   // a contact: line (the help chat's report form) is kept private, as /ask's
+    const reportText = report.replace(/^contact: *(.*)$/m, (m, c) => { contact = c.trim(); return "contact: " + (contact ? "(privado / private)" : ""); });
     // The same shape GitHub's form gives, so the weekly summary reads both alike
-    const body = "### Datos del reporte (los llenó la app) / Report data (filled in by the app)\n\n```text\n" + report.replace(/```/g, "'''") + "\n```\n\n"
-      + "### ¿Qué pasó? / What happened?\n\n" + (what ? quiet(what) : "_No response_") + "\n\n"
+    const body = "### Datos del reporte (los llenó la app) / Report data (filled in by the app)\n\n```text\n" + reportText.replace(/```/g, "'''") + "\n```\n\n"
+      + "### ¿Qué pasó? / What happened?\n\n" + (what ? plain(what) : "_No response_") + "\n\n"
       + "---\n_Enviado desde la app, sin cuenta de GitHub. / Sent from the app, without a GitHub account._\n";
 
     const labels = log ? [kind, "automatico", "log"] : [kind, "automatico"];
@@ -71,6 +78,7 @@ export default {
         + quiet(log.replace(/```/g, "'''")) + "\n```\n</details>\n";
       await github(env, issue.url + "/comments", { body: c }).catch(() => null);
     }
+    await keepContact(env, issue.number, contact);
     return json({ number: issue.number, url: issue.html_url, key: await reportKey(env, issue.number) });
   },
 };
@@ -90,14 +98,15 @@ async function ask(req, env) {
   if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
   const first = q.replace(/\s+/g, " ").slice(0, 80);
   const title = (kind === "idea" ? "[Idea] " : "[Pregunta] ") + first + (q.length > 80 ? "…" : "");
-  const body = (kind === "idea" ? "### Idea para la app / Idea for the app\n\n" : "### Pregunta / Question\n\n") + quiet(q) + "\n\n"
+  const body = (kind === "idea" ? "### Idea para la app / Idea for the app\n\n" : "### Pregunta / Question\n\n") + plain(q) + "\n\n"
     + "- Idioma / Language: " + lang + "\n"
-    + (device ? "- Teléfono y juego / Phone and game: " + quiet(device) + "\n" : "")
-    + "- Contacto / Contact: " + (contact ? quiet(contact) : "_ninguno / none_") + "\n\n"
+    + (device ? "- Teléfono y juego / Phone and game: " + plain(device) + "\n" : "")
+    + "- Contacto / Contact: " + (contact ? (env.LIMITS ? CONTACT_NOTE : "_no guardado / not kept_") : "_ninguno / none_") + "\n\n"
     + "---\n_Enviado desde la ayuda web (chat), sin cuenta de GitHub. / Sent from the web help chat, without a GitHub account._\n";
   const gh = await github(env, `https://api.github.com/repos/${REPO}/issues`, { title: quiet(title), body, labels: [kind === "idea" ? "idea" : "pregunta", "chat"] });
   if (!gh.ok) return json({ error: "github", status: gh.status }, 502);
   const issue = await gh.json();
+  await keepContact(env, issue.number, contact);
   return json({ number: issue.number });
 }
 
@@ -148,10 +157,10 @@ async function question(env, ctx, n) {
   return q;
 }
 
-async function followupGet(req, env, ctx, url) {
+async function followupGet(req, env, ctx, r) {
   if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);
   if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
-  const pairs = String(url.searchParams.get("r") || "").split(",").slice(0, 30).map(p => p.split(".")).filter(p => /^\d{1,7}$/.test(p[0]));
+  const pairs = String(r || "").split(",").slice(0, 30).map(p => p.split(".")).filter(p => /^\d{1,7}$/.test(p[0]));
   const out = [];
   for (const [n, k] of pairs) {
     if (!(await keyOk(env, n, k))) continue;
@@ -179,7 +188,7 @@ async function followupPost(req, env) {
   if (!(i.labels || []).some(l => l.name === ASK_LABEL)) return json({ error: "not asked" }, 409);
   const limited = await overLimit(req, env, "followup");
   if (limited) return json({ error: "limit", message: limited }, 429);
-  let body = "### Respuesta del jugador (desde la app) / Player's answer (from the app)\n\n" + (text ? quiet(text) : "_Solo el registro / Log only_") + "\n";
+  let body = "### Respuesta del jugador (desde la app) / Player's answer (from the app)\n\n" + (text ? plain(text) : "_Solo el registro / Log only_") + "\n";
   if (log) body += "\n<details><summary>Log del juego (limpiado por la app) / Game log (cleaned by the app)</summary>\n\n```text\n" + quiet(log.replace(/```/g, "'''")) + "\n```\n</details>\n";
   const c = await github(env, `https://api.github.com/repos/${REPO}/issues/${n}/comments`, { body });
   if (!c.ok) return json({ error: "github", status: c.status }, 502);
@@ -211,6 +220,14 @@ function github(env, url, payload) {
   });
 }
 
+// A player's own words in an issue: shown as typed, not as markdown or HTML (no images, links, raw tags, or headings that look like the app's sections)
+function plain(s) { return quiet(String(s).replace(/[\\`*_\[\]<>|~!]/g, "\\$&").replace(/^(\s*)([#>+-])/gm, "$1\\$2").replace(/^(\s*\d+)\./gm, "$1\\.")); }
+// A player's contact (email, Facebook, @) stays out of the public issue: kept in the LIMITS namespace under contact/<issue> for a year (Cloudflare's dashboard)
+async function keepContact(env, n, contact) {
+  if (!contact || !env.LIMITS) return;
+  await env.LIMITS.put("contact/" + n, contact.slice(0, 160), { expirationTtl: 31536000 }).catch(() => null);
+}
+const CONTACT_NOTE = "_guardado en privado (KV contact/<número>) / kept private (KV contact/<number>)_";
 // No @mentions or #references pinging people from a report
 function quiet(s) { return s.replace(/@(?=\w)/g, "@​").replace(/#(?=\d)/g, "#​"); }
 
