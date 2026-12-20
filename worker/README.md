@@ -4,6 +4,16 @@ El botón **Enviar** de la app manda el reporte a este pequeño servidor (un Clo
 
 The app's **Send** button posts the report to this small server (a Cloudflare Worker), which opens it here as an issue labeled `automatico`, so the player needs no GitHub account. **Open GitHub** still works as before.
 
+## Chat de ayuda / Help chat
+
+`/help` (también `/ayuda` en español y `/ajuda` en portugués) es una página de ayuda tipo chat (`help.js`): responde las preguntas comunes y, si no sabe, manda la pregunta a `/ask`, que la abre aquí como issue con las etiquetas `pregunta` y `chat` (GitHub te la manda por email). Las ideas para la app (el chat, o **Ajustes › Ayuda › Sugerir una mejora** en la app) llegan con `idea` y `chat`. Los reportes del chat van a `/report` como los de la app.
+
+`/help` (also `/ayuda` in Spanish and `/ajuda` in Portuguese) is a chat-style help page (`help.js`): it answers the common questions and, when it cannot, sends the question to `/ask`, which opens it here labeled `pregunta` and `chat` (GitHub emails it to you). Ideas for the app (the chat, or **Settings › Help › Suggest an improvement** in the app) come labeled `idea` and `chat`. Reports from the chat go to `/report` like the app's.
+
+Las respuestas están en `help.js` (`FAQ`, en español, inglés y portugués): edítalas ahí. Para publicar hay que subir los dos archivos como módulos (el editor de Cloudflare: *Edit code*, agrega `help.js` junto a `worker.js`).
+
+The answers are in `help.js` (`FAQ`, in Spanish, English and Portuguese): edit them there. Deploying takes both files as modules (Cloudflare's editor: *Edit code*, add `help.js` beside `worker.js`).
+
 ## Qué guarda / What it keeps
 
 Nada. Solo cuenta cuántos reportes manda cada conexión al día (con la dirección cifrada y la fecha, y se borra a los 2 días) para que nadie pueda llenar el repositorio. Límite: 10 por teléfono y 300 en total al día.
@@ -12,7 +22,7 @@ Nothing. It only counts reports per connection per day (a hash of the address wi
 
 ## Montarlo / Setting it up
 
-1. **Worker:** Cloudflare → *Workers & Pages* → *Create* → *Create Worker*. Nombre: `3decker-nx-reports` → *Deploy*. Luego *Edit code*, borra todo, pega `worker.js` y pulsa *Deploy*.
+1. **Worker:** Cloudflare → *Workers & Pages* → *Create* → *Create Worker*. Nombre: `3decker-nx-reports` → *Deploy*. Luego *Edit code*, borra todo, pega `worker.js`, agrega el archivo `help.js` y pulsa *Deploy*.
 2. **Llave de GitHub:** github.com → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → *Generate new token*.
    - *Repository access*: *Only select repositories* → `3decker-NX-reports`.
    - *Permissions* → *Repository permissions* → *Issues*: **Read and write**. Nada más.

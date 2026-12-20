@@ -1,5 +1,6 @@
 // 3decker-NX reports: the app's "Send" button posts a report here, and this Worker opens it as an issue in 3decker/3decker-NX-reports,
-// so a player needs no GitHub account. Paste this file into a Cloudflare Worker (see worker/README.md).
+// so a player needs no GitHub account. Paste this file and help.js into a Cloudflare Worker (see worker/README.md).
+// GET /help (also /ayuda, /ajuda): the help chat page (help.js); POST /ask: a question or an idea from it, opened as an issue labeled pregunta or idea, and chat.
 //
 // Settings the Worker needs (Cloudflare: the Worker > Settings > Variables and Secrets / Bindings):
 //   GITHUB_TOKEN  secret: a fine-grained GitHub token for 3decker/3decker-NX-reports only, permission "Issues: Read and write"
@@ -8,6 +9,8 @@
 // What it accepts: POST /report with JSON {kind, title, report, what, log?}, header X-3decker-NX: 1. log (optional, from app 1.4.4): the part of
 // the game's log the app cleaned (no file names, folders, keys or ids), posted as the issue's first comment. Nothing else is stored: the sender's
 // address is only hashed (with today's date) to count, and the count expires the next day.
+
+import { helpPage, pickLang } from "./help.js";
 
 const REPO = "3decker/3decker-NX-reports";
 const KINDS = ["crash", "build", "graphics", "performance", "works"];
@@ -18,6 +21,10 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/" && req.method === "GET") return json({ ok: true, service: "3decker-NX reports" });
+    if ((url.pathname === "/help" || url.pathname === "/ayuda" || url.pathname === "/ajuda") && req.method === "GET")
+      return new Response(helpPage(url.pathname === "/ayuda" && !url.searchParams.get("lang") ? "es" : url.pathname === "/ajuda" && !url.searchParams.get("lang") ? "pt" : pickLang(req, url)),
+        { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+    if (url.pathname === "/ask" && req.method === "POST") return ask(req, env);
     if (url.pathname !== "/report" || req.method !== "POST") return json({ error: "not found" }, 404);
     if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);
     if (Number(req.headers.get("content-length") || 0) > 90000) return json({ error: "too big" }, 413);
@@ -56,6 +63,32 @@ export default {
     return json({ number: issue.number, url: issue.html_url });
   },
 };
+
+// The help chat (help.js): a question it could not answer, or an idea for the app, opened as an issue the owner gets by email (GitHub's notification)
+async function ask(req, env) {
+  if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);
+  if (Number(req.headers.get("content-length") || 0) > 8000) return json({ error: "too big" }, 413);
+  let d;
+  try { d = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  const kind = d.kind === "idea" ? "idea" : "question";
+  const lang = ["es", "en", "pt"].includes(d.lang) ? d.lang : "es";
+  const q = String(d.question || "").trim(), contact = String(d.contact || "").replace(/[\r\n]+/g, " ").trim(), device = String(d.device || "").replace(/[\r\n]+/g, " ").trim();
+  if (q.length < 3 || q.length > 2000 || contact.length > 120 || device.length > 160) return json({ error: "bad length" }, 400);
+  const limited = await overLimit(req, env);
+  if (limited) return json({ error: "limit", message: limited }, 429);
+  if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
+  const first = q.replace(/\s+/g, " ").slice(0, 80);
+  const title = (kind === "idea" ? "[Idea] " : "[Pregunta] ") + first + (q.length > 80 ? "…" : "");
+  const body = (kind === "idea" ? "### Idea para la app / Idea for the app\n\n" : "### Pregunta / Question\n\n") + quiet(q) + "\n\n"
+    + "- Idioma / Language: " + lang + "\n"
+    + (device ? "- Teléfono y juego / Phone and game: " + quiet(device) + "\n" : "")
+    + "- Contacto / Contact: " + (contact ? quiet(contact) : "_ninguno / none_") + "\n\n"
+    + "---\n_Enviado desde la ayuda web (chat), sin cuenta de GitHub. / Sent from the web help chat, without a GitHub account._\n";
+  const gh = await github(env, `https://api.github.com/repos/${REPO}/issues`, { title: quiet(title), body, labels: [kind === "idea" ? "idea" : "pregunta", "chat"] });
+  if (!gh.ok) return json({ error: "github", status: gh.status }, 502);
+  const issue = await gh.json();
+  return json({ number: issue.number });
+}
 
 function github(env, url, payload) {
   return fetch(url, {
