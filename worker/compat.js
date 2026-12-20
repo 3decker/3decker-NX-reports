@@ -3,6 +3,8 @@
 // Only the report data the app fills in is used: game and title id, GPU, stars, average fps, app version and category. No phone model, driver
 // or text the player wrote appears.
 
+import { UPSTREAM } from "./upstream.js";
+
 const CATS = ["works", "performance", "graphics", "crash", "build"];
 
 const T = {
@@ -13,6 +15,8 @@ const T = {
     cat: { works: "funciona", performance: "lento", graphics: "gráficos", crash: "se cierra", build: "no compila" },
     games: (n, r) => `${n} juegos, ${r} reportes`, foot: "¿Tu juego no está? Pruébalo y usa «Reportar este juego» en la app.", none: "Aún no hay reportes.",
     err: "No se pudieron leer los reportes ahora mismo. Prueba en unos minutos.",
+    up: "Probado en otras apps", upsub: "Juegos que 3decker-NX trae y que Asterwake o Cherry Native, apps con el mismo motor, corrieron en un dispositivo. Es una buena señal, no una prueba en 3decker-NX: nuestras versiones cambian drivers y GPUs. Si lo pruebas aquí, repórtalo.",
+    app: "App", device: "Dispositivo", note: "Resultado (en inglés, de su fuente)", u_works: "Funciona", u_mixed: "Funciona con problemas", u_issues: "Aún no se puede jugar",
   },
   en: {
     title: "Game compatibility", sub: "Built by itself from the reports the app sends. Updated every hour.",
@@ -21,6 +25,8 @@ const T = {
     cat: { works: "works", performance: "slow", graphics: "graphics", crash: "crashes", build: "won't build" },
     games: (n, r) => `${n} games, ${r} reports`, foot: "Your game is missing? Try it and use “Report this game” in the app.", none: "No reports yet.",
     err: "The reports could not be read right now. Try again in a few minutes.",
+    up: "Tested in other apps", upsub: "Games 3decker-NX ships that Asterwake or Cherry Native, apps on the same engine, ran on a device. A good sign, not a test in 3decker-NX: our builds differ in drivers and GPUs. If you try it here, report it.",
+    app: "App", device: "Device", note: "Result (from its source)", u_works: "Works", u_mixed: "Works with issues", u_issues: "Not playable yet",
   },
   pt: {
     title: "Compatibilidade de jogos", sub: "Feita sozinha com os relatórios que o app envia. Atualizada a cada hora.",
@@ -29,6 +35,8 @@ const T = {
     cat: { works: "funciona", performance: "lento", graphics: "gráficos", crash: "fecha", build: "não compila" },
     games: (n, r) => `${n} jogos, ${r} relatórios`, foot: "Seu jogo não está aqui? Teste e use «Reportar este jogo» no app.", none: "Ainda não há relatórios.",
     err: "Não foi possível ler os relatórios agora. Tente em alguns minutos.",
+    up: "Testado em outros apps", upsub: "Jogos que o 3decker-NX traz e que Asterwake ou Cherry Native, apps com o mesmo motor, rodaram num dispositivo. É um bom sinal, não um teste no 3decker-NX: nossas versões mudam drivers e GPUs. Se testar aqui, envie um relatório.",
+    app: "App", device: "Dispositivo", note: "Resultado (em inglês, da fonte)", u_works: "Funciona", u_mixed: "Funciona com problemas", u_issues: "Ainda não jogável",
   },
 };
 
@@ -102,10 +110,17 @@ export function compatHtml(lang, rows, failed) {
 <p class="sum">${esc(t.games(rows.length, nrep))}</p>
 <input id="q" type="search" placeholder="🔎 ${esc(t.game)}…" oninput="f(this.value)">
 <table><thead><tr><th>${esc(t.game)}</th><th>${esc(t.status)}</th><th>${esc(t.reports)}</th><th>${esc(t.gpus)}</th><th>${esc(t.fps)}</th><th>${esc(t.last)}</th></tr></thead><tbody>
-${rows.map(g => `<tr data-n="${esc(g.name.toLowerCase())}"><td><b>${esc(g.name)}</b><br><small>${esc(g.tid)}</small></td>`
-  + `<td><span class="st" style="background:${color[g.status]}">${esc(t[g.status])}</span></td>`
-  + `<td>${CATS.filter(c => g.cats[c]).map(c => `${g.cats[c]} ${esc(t.cat[c])}${c !== "works" && g.lastCat[c] ? ` <small>(${esc(g.lastCat[c])})</small>` : ""}`).join("<br>")}</td>`
-  + `<td>${[...g.gpus].map(esc).join(", ") || "—"}</td><td>${g.avg || "—"}</td><td>${esc(g.last || "—")}</td></tr>`).join("\n")}
+${rows.map(g => `<tr data-n="${esc(g.name.toLowerCase())}"><td data-l="${esc(t.game)}"><b>${esc(g.name)}</b><br><small>${esc(g.tid)}</small></td>`
+  + `<td data-l="${esc(t.status)}"><span class="st" style="background:${color[g.status]}">${esc(t[g.status])}</span></td>`
+  + `<td data-l="${esc(t.reports)}">${CATS.filter(c => g.cats[c]).map(c => `${g.cats[c]} ${esc(t.cat[c])}${c !== "works" && g.lastCat[c] ? ` <small>(${esc(g.lastCat[c])})</small>` : ""}`).join("<br>")}</td>`
+  + `<td data-l="${esc(t.gpus)}">${[...g.gpus].map(esc).join(", ") || "—"}</td><td data-l="${esc(t.fps)}">${g.avg || "—"}</td><td data-l="${esc(t.last)}">${esc(g.last || "—")}</td></tr>`).join("\n")}
+</tbody></table>`;
+  const ucol = { works: "#2ea043", mixed: "#d29922", issues: "#da3633" };
+  const up = `<h2>${esc(t.up)}</h2><p class="sub">${esc(t.upsub)}</p>
+<table class="up"><thead><tr><th>${esc(t.game)}</th><th>${esc(t.status)}</th><th>${esc(t.app)}</th><th>${esc(t.device)}</th><th>${esc(t.note)}</th></tr></thead><tbody>
+${UPSTREAM.map(u => `<tr data-n="${esc(u.name.toLowerCase())}"><td data-l="${esc(t.game)}"><b>${esc(u.name)}</b><br><small>${esc(u.tid)}</small></td>`
+  + `<td data-l="${esc(t.status)}"><span class="st" style="background:${ucol[u.status]}">${esc(t["u_" + u.status])}</span></td>`
+  + `<td data-l="${esc(t.app)}"><a href="${esc(u.src)}">${esc(u.app)}</a></td><td data-l="${esc(t.device)}">${esc(u.device)}</td><td data-l="${esc(t.note)}">${esc(u.note)}</td></tr>`).join("\n")}
 </tbody></table>`;
   return `<!DOCTYPE html><html lang="${lang === "pt" ? "pt-BR" : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3decker-NX · ${esc(t.title)}</title>
@@ -118,10 +133,12 @@ h1{font-size:1.5em;margin:0 0 4px}.sub,.sum,small,.note{color:var(--mut)}
 #q{width:100%;box-sizing:border-box;padding:10px;margin:10px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:1em}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{font-size:.85em;color:var(--mut)}.st{color:#fff;border-radius:10px;padding:2px 8px;font-size:.85em;white-space:nowrap}
-@media (max-width:640px){thead{display:none}tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}}
+h2{font-size:1.2em;margin:28px 0 4px}a{color:#58a6ff}
+@media (max-width:640px){thead{display:none}tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--mut);font-size:.85em}}
 </style></head><body><main>
 <h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p>
 ${body}
+${up}
 <p class="note">${esc(t.foot)}</p>
 </main>
 <script>function f(v){v=v.toLowerCase();document.querySelectorAll("tbody tr").forEach(function(r){r.style.display=r.dataset.n.indexOf(v)<0?"none":""})}</script>
@@ -130,7 +147,7 @@ ${body}
 
 export async function compatPage(req, env, ctx, lang) {
   const cache = caches.default;
-  const key = new Request(`https://compat.cache/${lang}`);
+  const key = new Request(`https://compat.cache/v2/${lang}`);
   const hit = await cache.match(key);
   if (hit) return hit;
   let rows = [], failed = false;
