@@ -73,6 +73,8 @@ export default {
     const gh = await github(env, `https://api.github.com/repos/${REPO}/issues`, { title: quiet(title), body, labels });
     if (!gh.ok) return json({ error: "github", status: gh.status }, 502);
     const issue = await gh.json();
+    const elsewhere = elsewhereLabel(reportText);   // a label of its own, apart: if GitHub refuses it, the report is still there
+    if (elsewhere) await github(env, issue.url + "/labels", { labels: [elsewhere] }).catch(() => null);
     if (log) {   // the log as the first comment, folded, so the report stays short to read. If this fails the report is still there
       const c = "<details><summary>Log del juego (partes, limpiado por la app) / Game log (parts, cleaned by the app)</summary>\n\n```text\n"
         + quiet(log.replace(/```/g, "'''")) + "\n```\n</details>\n";
@@ -133,6 +135,8 @@ async function keyOk(env, n, key) {
 }
 
 const ASK_LABEL = "necesita-info", DONE_LABEL = "respondido";
+// The heading of an answer from the app (the old one stays known, for answers posted before 1.5.5's Worker)
+const ANSWER_HEADING = "### Respuesta de quien reportó (desde la app) / Reporter's answer (from the app)";
 const STAFF = ["OWNER", "MEMBER", "COLLABORATOR"];
 
 // The owner's question on one report, or null: the report is open, labeled necesita-info, and its newest staff comment is the question
@@ -148,7 +152,7 @@ async function question(env, ctx, n) {
       const cs = await ghGet(env, `https://api.github.com/repos/${REPO}/issues/${n}/comments?per_page=100`);
       const all = cs.ok ? await cs.json() : [];
       // the owner's own words only: not the logs and player answers this Worker posts with the same account
-      const staff = all.filter(c => STAFF.includes(c.author_association) && !/^(<details>|### Respuesta del jugador)/.test(String(c.body || "")));
+      const staff = all.filter(c => STAFF.includes(c.author_association) && !/^(<details>|### Respuesta del jugador|### Respuesta de quien reportó)/.test(String(c.body || "")));
       const c = staff[staff.length - 1];
       if (c) q = { n, id: c.id, title: String(i.title || "").slice(0, 200), text: String(c.body || "").slice(0, 2000), at: c.created_at };
     }
@@ -188,7 +192,7 @@ async function followupPost(req, env) {
   if (!(i.labels || []).some(l => l.name === ASK_LABEL)) return json({ error: "not asked" }, 409);
   const limited = await overLimit(req, env, "followup");
   if (limited) return json({ error: "limit", message: limited }, 429);
-  let body = "### Respuesta del jugador (desde la app) / Player's answer (from the app)\n\n" + (text ? plain(text) : "_Solo el registro / Log only_") + "\n";
+  let body = ANSWER_HEADING + "\n\n" + (text ? plain(text) : "_Solo el registro / Log only_") + "\n";
   if (log) body += "\n<details><summary>Log del juego (limpiado por la app) / Game log (cleaned by the app)</summary>\n\n```text\n" + quiet(log.replace(/```/g, "'''")) + "\n```\n</details>\n";
   const c = await github(env, `https://api.github.com/repos/${REPO}/issues/${n}/comments`, { body });
   if (!c.ok) return json({ error: "github", status: c.status }, 502);
@@ -254,4 +258,15 @@ async function overLimit(req, env, pool = "report") {
     env.LIMITS.put(all, String(Number(a || 0) + 1), { expirationTtl: 172800 }),
   ]);
   return null;
+}
+
+// The report's works_elsewhere line (app 1.5.5+: "Yes, in another emulator[ <version>][, <n> fps]", "No, it does not work in another emulator either",
+// "I did not try"; apps before it named an app there, which counts as a yes) as a label, or null for none and for "I did not try"
+export function elsewhereLabel(report) {
+  const m = /^works_elsewhere: *(.+)$/m.exec(String(report || ""));
+  if (!m) return null;
+  const v = m[1].trim().toLowerCase();
+  if (!v || v.startsWith("i did not try")) return null;
+  if (/^no\b/.test(v)) return "no-funciona-en-otro-emulador";
+  return "funciona-en-otro-emulador";
 }
