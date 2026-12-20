@@ -10,6 +10,11 @@
 // What it accepts: POST /report with JSON {kind, title, report, what, log?}, header X-3decker-NX: 1. log (optional, from app 1.4.4): the part of
 // the game's log the app cleaned (no file names, folders, keys or ids), posted as the issue's first comment. Nothing else is stored: the sender's
 // address is only hashed (with today's date) to count, and the count expires the next day.
+//
+// Follow-up (from app 1.5.4): /report also answers a key, an HMAC of the issue number, that only the phone that sent it keeps. When the owner
+// labels a report necesita-info and writes a comment, GET /followup?r=<n>.<key>,... (the app, at start) answers that comment, and the app shows it
+// in a popup; POST /followup {n, key, text, log?} posts the player's answer (and a cleaned log) as a comment, then swaps the label for respondido.
+// Without the key nobody can answer for a report; the app sends only its own report numbers and keys, nothing else about the player.
 
 import { helpPage, pickLang } from "./help.js";
 import { compatPage } from "./compat.js";
@@ -29,6 +34,8 @@ export default {
     if ((url.pathname === "/compat" || url.pathname === "/compatibilidad" || url.pathname === "/compatibilidade") && req.method === "GET")
       return compatPage(req, env, ctx, url.pathname === "/compatibilidad" && !url.searchParams.get("lang") ? "es" : url.pathname === "/compatibilidade" && !url.searchParams.get("lang") ? "pt" : pickLang(req, url));
     if (url.pathname === "/ask" && req.method === "POST") return ask(req, env);
+    if (url.pathname === "/followup" && req.method === "GET") return followupGet(req, env, ctx, url);
+    if (url.pathname === "/followup" && req.method === "POST") return followupPost(req, env);
     if (url.pathname !== "/report" || req.method !== "POST") return json({ error: "not found" }, 404);
     if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);
     if (Number(req.headers.get("content-length") || 0) > 90000) return json({ error: "too big" }, 413);
@@ -64,7 +71,7 @@ export default {
         + quiet(log.replace(/```/g, "'''")) + "\n```\n</details>\n";
       await github(env, issue.url + "/comments", { body: c }).catch(() => null);
     }
-    return json({ number: issue.number, url: issue.html_url });
+    return json({ number: issue.number, url: issue.html_url, key: await reportKey(env, issue.number) });
   },
 };
 
@@ -92,6 +99,90 @@ async function ask(req, env) {
   if (!gh.ok) return json({ error: "github", status: gh.status }, 502);
   const issue = await gh.json();
   return json({ number: issue.number });
+}
+
+// The follow-up key of a report: an HMAC of its number with a key made from the GitHub token (no other secret to set up)
+async function reportKey(env, n) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("followup|" + (env.GITHUB_TOKEN || "")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const b = await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(String(n)));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+
+async function keyOk(env, n, key) {
+  if (!/^[0-9a-f]{32}$/.test(String(key || ""))) return false;
+  const want = await reportKey(env, n);
+  let d = 0; for (let i = 0; i < 32; i++) d |= want.charCodeAt(i) ^ String(key).charCodeAt(i);
+  return d === 0;
+}
+
+const ASK_LABEL = "necesita-info", DONE_LABEL = "respondido";
+const STAFF = ["OWNER", "MEMBER", "COLLABORATOR"];
+
+// The owner's question on one report, or null: the report is open, labeled necesita-info, and its newest staff comment is the question
+async function question(env, ctx, n) {
+  const cache = caches.default, key = new Request(`https://followup.cache/${n}`);
+  const hit = await cache.match(key);
+  if (hit) return (await hit.json()).q;
+  let q = null;
+  const is = await ghGet(env, `https://api.github.com/repos/${REPO}/issues/${n}`);
+  if (is.ok) {
+    const i = await is.json();
+    if (i.state === "open" && !i.pull_request && (i.labels || []).some(l => l.name === ASK_LABEL)) {
+      const cs = await ghGet(env, `https://api.github.com/repos/${REPO}/issues/${n}/comments?per_page=100`);
+      const all = cs.ok ? await cs.json() : [];
+      const staff = all.filter(c => STAFF.includes(c.author_association) && !String(c.body || "").startsWith("<details>"));
+      const c = staff[staff.length - 1];
+      if (c) q = { n, id: c.id, title: String(i.title || "").slice(0, 200), text: String(c.body || "").slice(0, 2000), at: c.created_at };
+    }
+  }
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify({ q }), { headers: { "Cache-Control": "public, max-age=300" } })));
+  return q;
+}
+
+async function followupGet(req, env, ctx, url) {
+  if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);
+  if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
+  const pairs = String(url.searchParams.get("r") || "").split(",").slice(0, 20).map(p => p.split(".")).filter(p => /^\d{1,7}$/.test(p[0]));
+  const out = [];
+  for (const [n, k] of pairs) {
+    if (!(await keyOk(env, n, k))) continue;
+    const q = await question(env, ctx, Number(n));
+    if (q) out.push(q);
+  }
+  return json({ asks: out });
+}
+
+async function followupPost(req, env) {
+  if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);
+  if (Number(req.headers.get("content-length") || 0) > 90000) return json({ error: "too big" }, 413);
+  let d;
+  try { d = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  const n = Number(d.n), text = String(d.text || "").trim(), log = String(d.log || "").trim();
+  if (!Number.isInteger(n) || n < 1) return json({ error: "bad number" }, 400);
+  if (!(await keyOk(env, n, d.key))) return json({ error: "forbidden" }, 403);
+  if (text.length > 3000) return json({ error: "too long" }, 400);
+  if (log.length > 60000) return json({ error: "log too long" }, 413);
+  if (!text && !log) return json({ error: "empty" }, 400);
+  if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
+  const is = await ghGet(env, `https://api.github.com/repos/${REPO}/issues/${n}`);
+  if (!is.ok) return json({ error: "github", status: is.status }, 502);
+  const i = await is.json();
+  if (!(i.labels || []).some(l => l.name === ASK_LABEL)) return json({ error: "not asked" }, 409);
+  const limited = await overLimit(req, env);
+  if (limited) return json({ error: "limit", message: limited }, 429);
+  let body = "### Respuesta del jugador (desde la app) / Player's answer (from the app)\n\n" + (text ? quiet(text) : "_Solo el registro / Log only_") + "\n";
+  if (log) body += "\n<details><summary>Log del juego (limpiado por la app) / Game log (cleaned by the app)</summary>\n\n```text\n" + quiet(log.replace(/```/g, "'''")) + "\n```\n</details>\n";
+  const c = await github(env, `https://api.github.com/repos/${REPO}/issues/${n}/comments`, { body });
+  if (!c.ok) return json({ error: "github", status: c.status }, 502);
+  await ghReq(env, "DELETE", `https://api.github.com/repos/${REPO}/issues/${n}/labels/${ASK_LABEL}`).catch(() => null);
+  await github(env, `https://api.github.com/repos/${REPO}/issues/${n}/labels`, { labels: log ? [DONE_LABEL, "log"] : [DONE_LABEL] }).catch(() => null);
+  await caches.default.delete(new Request(`https://followup.cache/${n}`)).catch(() => null);
+  return json({ ok: true });
+}
+
+function ghGet(env, url) { return ghReq(env, "GET", url); }
+function ghReq(env, method, url) {
+  return fetch(url, { method, headers: { "Authorization": `Bearer ${env.GITHUB_TOKEN}`, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "3decker-NX-reports-worker" } });
 }
 
 function github(env, url, payload) {
