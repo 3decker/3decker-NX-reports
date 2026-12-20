@@ -1,6 +1,7 @@
 // 3decker-NX reports: the app's "Send" button posts a report here, and this Worker opens it as an issue in 3decker/3decker-NX-reports,
 // so a player needs no GitHub account. Paste this file and help.js into a Cloudflare Worker (see worker/README.md).
-// GET /help (also /ayuda, /ajuda): the help chat page (help.js); POST /ask: a question or an idea from it, opened as an issue labeled pregunta or idea, and chat.
+// GET /help (also /ayuda, /ajuda): the help chat page (help.js); GET /compat (also /compatibilidad, /compatibilidade): the compatibility table
+// built from the reports (compat.js); POST /ask: a question or an idea from it, opened as an issue labeled pregunta or idea, and chat.
 //
 // Settings the Worker needs (Cloudflare: the Worker > Settings > Variables and Secrets / Bindings):
 //   GITHUB_TOKEN  secret: a fine-grained GitHub token for 3decker/3decker-NX-reports only, permission "Issues: Read and write"
@@ -11,6 +12,7 @@
 // address is only hashed (with today's date) to count, and the count expires the next day.
 
 import { helpPage, pickLang } from "./help.js";
+import { compatPage } from "./compat.js";
 
 const REPO = "3decker/3decker-NX-reports";
 const KINDS = ["crash", "build", "graphics", "performance", "works"];
@@ -18,12 +20,14 @@ const PER_DAY = 10;        // reports one sender may send a day
 const ALL_PER_DAY = 300;   // reports everyone together may send a day
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/" && req.method === "GET") return json({ ok: true, service: "3decker-NX reports" });
     if ((url.pathname === "/help" || url.pathname === "/ayuda" || url.pathname === "/ajuda") && req.method === "GET")
       return new Response(helpPage(url.pathname === "/ayuda" && !url.searchParams.get("lang") ? "es" : url.pathname === "/ajuda" && !url.searchParams.get("lang") ? "pt" : pickLang(req, url)),
         { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+    if ((url.pathname === "/compat" || url.pathname === "/compatibilidad" || url.pathname === "/compatibilidade") && req.method === "GET")
+      return compatPage(req, env, ctx, url.pathname === "/compatibilidad" && !url.searchParams.get("lang") ? "es" : url.pathname === "/compatibilidade" && !url.searchParams.get("lang") ? "pt" : pickLang(req, url));
     if (url.pathname === "/ask" && req.method === "POST") return ask(req, env);
     if (url.pathname !== "/report" || req.method !== "POST") return json({ error: "not found" }, 404);
     if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);

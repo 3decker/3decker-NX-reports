@@ -30,3 +30,10 @@ Nothing. It only counts reports per connection per day (a hash of the address wi
 3. **Guardar la llave en el Worker:** el Worker → *Settings* → *Variables and Secrets* → *Add* → tipo **Secret**, nombre `GITHUB_TOKEN`, pega la llave → *Deploy*.
 4. **Límites (recomendado):** *Storage & Databases* → *KV* → *Create* → nombre `reports-limits`. Luego el Worker → *Bindings* → *Add binding* → *KV namespace* → nombre de variable `LIMITS`, namespace `reports-limits` → *Deploy*.
 5. Abre `https://3decker-nx-reports.<tu-subdominio>.workers.dev/` en el navegador: debe decir `{"ok":true,...}`. Esa dirección más `/report` es la que va en la app (`Feedback.SEND_URL`).
+
+## Tabla de compatibilidad / Compatibility table
+
+`GET /compat` (también `/compatibilidad` y `/compatibilidade`, o `?lang=es|en|pt`) muestra una tabla hecha con los reportes de este repositorio:
+juego, estado, reportes por tipo, GPUs donde funciona, FPS medio y la última versión de la app reportada. Se lee de GitHub con el mismo
+`GITHUB_TOKEN` y se guarda una hora en la caché de Cloudflare. Solo usa los datos que llena la app (sin modelo de teléfono, driver ni texto del jugador).
+Los reportes cerrados como `invalid` o `duplicate` y los de prueba (title id 0) no cuentan. Al desplegar, sube también `compat.js`.
