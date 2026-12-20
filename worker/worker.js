@@ -53,7 +53,7 @@ export default {
     if (what.length > 3000) return json({ error: "too long" }, 400);
     if (log.length > 60000) return json({ error: "log too long" }, 413);
 
-    const limited = await overLimit(req, env);
+    const limited = await overLimit(req, env, "report");
     if (limited) return json({ error: "limit", message: limited }, 429);
     if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
 
@@ -85,7 +85,7 @@ async function ask(req, env) {
   const lang = ["es", "en", "pt"].includes(d.lang) ? d.lang : "es";
   const q = String(d.question || "").trim(), contact = String(d.contact || "").replace(/[\r\n]+/g, " ").trim(), device = String(d.device || "").replace(/[\r\n]+/g, " ").trim();
   if (q.length < 3 || q.length > 2000 || contact.length > 120 || device.length > 160) return json({ error: "bad length" }, 400);
-  const limited = await overLimit(req, env);
+  const limited = await overLimit(req, env, "ask");
   if (limited) return json({ error: "limit", message: limited }, 429);
   if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
   const first = q.replace(/\s+/g, " ").slice(0, 80);
@@ -101,18 +101,26 @@ async function ask(req, env) {
   return json({ number: issue.number });
 }
 
-// The follow-up key of a report: an HMAC of its number with a key made from the GitHub token (no other secret to set up)
-async function reportKey(env, n) {
-  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("followup|" + (env.GITHUB_TOKEN || "")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const b = await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(String(n)));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 32);
+// The follow-up key of a report: an HMAC of its number with FOLLOWUP_SECRET (a Worker secret of its own, so a new GitHub token keeps the keys);
+// keys made before that secret (from the GitHub token, 1.5.4's first reports) are still accepted
+async function hmacHex(secret, msg, len) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const b = await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(msg));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, len);
 }
+function keySecret(env) { return env.FOLLOWUP_SECRET ? "followup2|" + env.FOLLOWUP_SECRET : "followup|" + (env.GITHUB_TOKEN || ""); }
+async function reportKey(env, n) { return hmacHex(keySecret(env), String(n), 32); }
 
-async function keyOk(env, n, key) {
-  if (!/^[0-9a-f]{32}$/.test(String(key || ""))) return false;
-  const want = await reportKey(env, n);
-  let d = 0; for (let i = 0; i < 32; i++) d |= want.charCodeAt(i) ^ String(key).charCodeAt(i);
+function same(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
+}
+async function keyOk(env, n, key) {
+  key = String(key || "");
+  if (!/^[0-9a-f]{32}$/.test(key)) return false;
+  if (same(await reportKey(env, n), key)) return true;
+  return !!env.FOLLOWUP_SECRET && same(await hmacHex("followup|" + (env.GITHUB_TOKEN || ""), String(n), 32), key);
 }
 
 const ASK_LABEL = "necesita-info", DONE_LABEL = "respondido";
@@ -130,7 +138,8 @@ async function question(env, ctx, n) {
     if (i.state === "open" && !i.pull_request && (i.labels || []).some(l => l.name === ASK_LABEL)) {
       const cs = await ghGet(env, `https://api.github.com/repos/${REPO}/issues/${n}/comments?per_page=100`);
       const all = cs.ok ? await cs.json() : [];
-      const staff = all.filter(c => STAFF.includes(c.author_association) && !String(c.body || "").startsWith("<details>"));
+      // the owner's own words only: not the logs and player answers this Worker posts with the same account
+      const staff = all.filter(c => STAFF.includes(c.author_association) && !/^(<details>|### Respuesta del jugador)/.test(String(c.body || "")));
       const c = staff[staff.length - 1];
       if (c) q = { n, id: c.id, title: String(i.title || "").slice(0, 200), text: String(c.body || "").slice(0, 2000), at: c.created_at };
     }
@@ -142,7 +151,7 @@ async function question(env, ctx, n) {
 async function followupGet(req, env, ctx, url) {
   if (req.headers.get("X-3decker-NX") !== "1") return json({ error: "forbidden" }, 403);
   if (!env.GITHUB_TOKEN) return json({ error: "not set up" }, 503);
-  const pairs = String(url.searchParams.get("r") || "").split(",").slice(0, 20).map(p => p.split(".")).filter(p => /^\d{1,7}$/.test(p[0]));
+  const pairs = String(url.searchParams.get("r") || "").split(",").slice(0, 30).map(p => p.split(".")).filter(p => /^\d{1,7}$/.test(p[0]));
   const out = [];
   for (const [n, k] of pairs) {
     if (!(await keyOk(env, n, k))) continue;
@@ -168,13 +177,16 @@ async function followupPost(req, env) {
   if (!is.ok) return json({ error: "github", status: is.status }, 502);
   const i = await is.json();
   if (!(i.labels || []).some(l => l.name === ASK_LABEL)) return json({ error: "not asked" }, 409);
-  const limited = await overLimit(req, env);
+  const limited = await overLimit(req, env, "followup");
   if (limited) return json({ error: "limit", message: limited }, 429);
   let body = "### Respuesta del jugador (desde la app) / Player's answer (from the app)\n\n" + (text ? quiet(text) : "_Solo el registro / Log only_") + "\n";
   if (log) body += "\n<details><summary>Log del juego (limpiado por la app) / Game log (cleaned by the app)</summary>\n\n```text\n" + quiet(log.replace(/```/g, "'''")) + "\n```\n</details>\n";
   const c = await github(env, `https://api.github.com/repos/${REPO}/issues/${n}/comments`, { body });
   if (!c.ok) return json({ error: "github", status: c.status }, 502);
-  await ghReq(env, "DELETE", `https://api.github.com/repos/${REPO}/issues/${n}/labels/${ASK_LABEL}`).catch(() => null);
+  for (let t = 0; t < 2; t++) {   // the question must end here, or the player's app asks it again
+    const r = await ghReq(env, "DELETE", `https://api.github.com/repos/${REPO}/issues/${n}/labels/${ASK_LABEL}`).catch(() => null);
+    if (r && (r.ok || r.status === 404)) break;
+  }
   await github(env, `https://api.github.com/repos/${REPO}/issues/${n}/labels`, { labels: log ? [DONE_LABEL, "log"] : [DONE_LABEL] }).catch(() => null);
   await caches.default.delete(new Request(`https://followup.cache/${n}`)).catch(() => null);
   return json({ ok: true });
@@ -206,13 +218,17 @@ function json(o, status = 200) {
   return new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
 }
 
-// Counts with the KV binding LIMITS when there is one; without it nothing is counted
-async function overLimit(req, env) {
+// Counts with the KV binding LIMITS when there is one; without it nothing is counted. Each route has its own counts (pool), so questions or
+// answers cannot use up the day's reports; an IPv6 sender is counted by its /64 (one phone has many addresses in it); the address is kept only as
+// an HMAC with the Worker's secret, which cannot be reversed by trying every address
+async function overLimit(req, env, pool = "report") {
   if (!env.LIMITS) return null;
   const day = new Date().toISOString().slice(0, 10);
-  const ip = req.headers.get("CF-Connecting-IP") || "unknown";
-  const hash = await sha256(day + "|" + ip);
-  const mine = `s:${day}:${hash}`, all = `all:${day}`;
+  let ip = req.headers.get("CF-Connecting-IP") || "unknown";
+  if (ip.includes(":")) ip = ip.split(":").slice(0, 4).join(":") + "::/64";
+  const hash = await hmacHex(keySecret(env) + "|ip", day + "|" + ip, 24);
+  const p = pool === "report" ? "" : pool + ":";
+  const mine = `s:${p}${day}:${hash}`, all = `all:${p}${day}`;
   const [m, a] = await Promise.all([env.LIMITS.get(mine), env.LIMITS.get(all)]);
   if (Number(m || 0) >= PER_DAY) return "Too many reports from this phone today. Try again tomorrow.";
   if (Number(a || 0) >= ALL_PER_DAY) return "Too many reports today. Try again tomorrow, or use GitHub.";
@@ -221,9 +237,4 @@ async function overLimit(req, env) {
     env.LIMITS.put(all, String(Number(a || 0) + 1), { expirationTtl: 172800 }),
   ]);
   return null;
-}
-
-async function sha256(s) {
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 24);
 }
