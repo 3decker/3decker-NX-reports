@@ -37,3 +37,10 @@ Nothing. It only counts reports per connection per day (a hash of the address wi
 juego, estado, reportes por tipo, GPUs donde funciona, FPS medio y la última versión de la app reportada. Se lee de GitHub con el mismo
 `GITHUB_TOKEN` y se guarda una hora en la caché de Cloudflare. Solo usa los datos que llena la app (sin modelo de teléfono, driver ni texto del jugador).
 Los reportes cerrados como `invalid` o `duplicate` y los de prueba (title id 0) no cuentan. Al desplegar, sube también `compat.js`.
+
+Debajo va **lo que se ha trabajado en cada juego**: el mismo `history.json` que lleva la app (lo escribe `tools/history/history.py build` en 3decker-NX),
+leído de la rama `main` del repositorio público (`raw.githubusercontent.com`, sin llave) y guardado una hora como la tabla. Cada versión publicada lo
+actualiza sola. Si no se puede leer, la página sale sin esa parte. Al desplegar, sube también `history.js`. Pruebas: `node --test history.test.mjs`.
+
+Below it, **what was worked on in each game**: the app's own `history.json`, read from the public repository's `main` branch (no token) and cached an hour
+like the table, so each release updates it. Deploying takes `history.js` too. Tests: `node --test history.test.mjs`.
