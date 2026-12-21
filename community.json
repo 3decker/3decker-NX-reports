@@ -1,4 +1,17 @@
 {
  "format": 1,
- "games": {}
+ "games": {
+  "0100152000022000": {
+   "Adreno 830": {
+    "code": "3DNX1.MDEwMDE1MjAwMDAyMjAwMHxjb25zb2xlX21vZGU9MQ",
+    "reports": 2,
+    "stars": 5.0
+   },
+   "Mali-G720 MC8": {
+    "code": "3DNX1.MDEwMDE1MjAwMDAyMjAwMHxjb25zb2xlX21vZGU9MTtmcHNfY2FwPTA",
+    "reports": 2,
+    "stars": 4.5
+   }
+  }
+ }
 }
