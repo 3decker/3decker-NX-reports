@@ -1,0 +1,745 @@
+===== Log 1 (docx) =====
+== log digest:<file> (10164 lines, 1.1 MB)
+-- Settings changed from the defaults: none
+-- verdict
+driver lost: The GPU driver stopped responding, so the game had to close.
+likely cause [gpu-hang, L9640]: The GPU stopped responding (a frame did not finish in time), so the game had to close. (docs/reference/rendering.md#a-gpu-hang-or-lost-device-in-warm-play-android-open)
+-- [RED] / error lines (1599 in 11 groups)
+×1569 L83–L9606: [dm] [RED] vk: vkCreateSwapchainKHR 1220x2712 format 37: -1000072003
+×1 L91: [dm] [RED] vk: no shader library at <app files>/packs/040041E0212AE000/shaders/v-d67591b7e6e4/dmsh_vk.lib (the pack's shaders/v-d67591b7e6e4: missing) and none of another version with this host's ABI…
+×1 L111: [dm] [RED] vk: GPU time: the queue has no timestamps
+×7 L117–L8909: [dm] [RED] vk: NVN format 0x45 has no Vulkan format on this device (VkFormat 131)
+×8 L1773–L1780: [dm] [RED] vk: shader d0edbe3072bac69f binding 257: texture ID 468 has no view of shape 0x1: it reads as unbound (storage 0x4175678600+0xaab600 pool flags 0x64, first content mode -1; slot holds imag…
+×8 L9610–L9617: [dm] [RED] vk: command encoder: the replay thread has waited 1.0 s for the encoder (tail 75445808, want 76116584, head 76116584, encoder awake, in record 1)
+×1 L9640: [dm] [RED] vk: GPU hang: a submission returned -4 (the device is lost); fence 1569 not reached in 0.0 s (the timeline at 1568, 1568 handed to the queue, 1570 reserved): nothing more is submitted, eve…
+×1 L9643: [dm] [RED] vk: GPU hang: the last 512 events of the GPU-wait trace (DM_VK_QS_TRACE), oldest first; times are before this line
+×1 L10157: [dm] [RED] vk: GPU hang: the host exits (DM_VK_HANG_EXIT=0 runs on without the GPU)
+×1 L10158: [dm] [RED] vk: part of a submission: -4
+×1 L10160: [dm] [RED] vk: GPU hang: submissions from now on run their effects without the GPU
+-- rules
+[gpu-hang] driver ×6 L9640: The GPU stopped responding (a frame did not finish in time), so the game had to close. (docs/reference/rendering.md#a-gpu-hang-or-lost-device-in-warm-play-android-open)
+(the launcher's short digest of the log's last 2 MB; python3 scripts/log_digest.py on the log gives the whole digest)
+
+===== Log 2 (docx) =====
+[nxlaunch] build Cherry Native 1.2.0 (352) · Cherry Native 1.2.0 · 352@​877c5f1 · signer fc50e41d5f86954f
+[nxlaunch] env NX_BUILD_TAG=Cherry Native 1.2.0 (352) · Cherry Native 1.2.0 · 352@​877c5f1 · signer fc50e41d5f86954f
+[nxlaunch] env DM_TEMP=<path>
+[nxlaunch] env DM_ROOT=<path>
+[nxlaunch] env HOME=<path>
+[nxlaunch] env TMPDIR=<path>
+[nxlaunch] env DM_BUILD_COMMIT=877c5f1396
+[nxlaunch] env DM_CTL=<path>
+[nxlaunch] env NX_EXIT_RECORD=<path>
+[nxlaunch] env DM_VK_LAYER_DIR=<path>
+[nxlaunch] env DM_FONT_DIR=<path>
+[nxlaunch] env DM_SHARED_FONT=<path>
+[nxlaunch] env DM_SHARED_FONT_EXT=<path>
+[nxlaunch] env DM_LSFG=0
+[nxlaunch] env DM_LSFG_MULT=2
+[nxlaunch] env DM_LSFG_TARGET=0
+[nxlaunch] env DM_LSFG_FLOW=50
+[nxlaunch] env DM_LSFG_QUALITY=0
+[nxlaunch] env DM_VK_DLSS=2
+[nxlaunch] env DM_VK_GSR2_CLARITY=2
+[nxlaunch] env DM_VK_DLSS_SHARP=15
+[nxlaunch] env DM_VK_FSR3_SHARP=0.50
+[nxlaunch] env DM_VK_CRT=0
+[nxlaunch] env DM_PANEL_MAX_HZ=120
+[nxlaunch] env DM_FPS_TARGET=60
+[nxlaunch] env DM_VK_DRIVER=<path>
+[nxlaunch] env DM_VK_PSO_ASYNC=2
+[nxlaunch] env DM_MOTION_SENS=0.5
+[nxlaunch] env DM_LANG=es-419
+[nxlaunch] env DM_VK_PRESENT_SCALE=sgsr1
+[nxlaunch] env DM_VK_FSR_SHARP=0.25
+[nxlaunch] env DM_VK_NDSR=2
+[nxlaunch] env DM_VK_NDSR_SHARP=0.25
+[nxlaunch] env DM_GRAPHICS_SCALE=0
+[nxlaunch] env DM_OPMODE=0
+[nxlaunch] env PN_BUILD_ID=<hex>
+[nxlaunch] env DM_VK_PREWARM_FILE=<path>
+[nxlaunch] exit record: <path>
+[nxlaunch] arg 0: nxhost
+[nxlaunch] arg 1: <path>
+[nxlaunch] hooks: window yes, input yes, lifecycle yes
+[nxlaunch] nxhost_main starts on its own thread (8 MiB stack)
+[nxlaunch] [nxlaunch] game mode: category game; system game mode standard; game state calls 1 (loading)
+[dm] build: commit 877c5f1396, shader chain b8592bf33d87, profile 040041E0212AE000
+[dm] thread slots: tpidr_el0 + 0x10 → K18 +0 KTLS +8 KTLR +0x10 KGATE +0x18
+[nxlaunch] rumble: the phone's vibrator
+[nxlaunch] [readiness] 040041E0212AE000: WARN; Mali-G720 MC7, Vulkan 1.4.363; driver panvk (panvk_faux123 v2.0.0 (Mesa 26.3.0-devel (git-30dedff8e1))), driver ID 20, version 0x6802063, custom driver PanVK_faux123_universal_v2.0.0; RAM 11.0 GiB, Android SDK 37; falta (degradado): Estado en Android
+[nxlaunch] [nxlaunch] save: <path> (existing)
+[nxlaunch] nxnative 1.2.0 (877c5f1396), host libnxhost_040041E0212AE000.so; Fast Fusion 040041E0212AE000 version 262144
+[nxlaunch] device Xiaomi 2412DPC0AG, Android 17 (SDK 37), arm64-v8a; game <path>; pack <path>
+[nxlaunch] [nxlaunch] readiness check: ran with the game's 23 environment lines (all but the paths), set before the GPU driver's first device
+[nxlaunch] frame generation: off (this game's own setting); Lossless.dll not found (looked in Documents/Emulation/bios, Switch2, Download and the app's files)
+[nxlaunch] GPU driver: PanVK faux123 universal v2.0.0 (26.3.0-devel) (<path> (picked in the launcher;<file> wins, the host's [vk] driver line says which ran)
+[nxlaunch] [nxlaunch] settings: GPU driver PanVK_faux123_universal_v2.0.0 (yours), Upscaler fsr1 (yours), Frame rate cap 60 (default), Keep GPU clock up off (default)
+[nxlaunch] [adv] none:<file> or Extra environment
+[dm] sdk: NintendoSDK nnSdk-Generic_20_5_13-Rele (major 20)
+[dm] stubs=0
+[dm] >>> nnosInitialize
+[dm] vm.max_map_count: <path> could not be read (open, errno 13): 65530, the kernel's default, assumed
+[dm] guest AS 0x4000000000 +0x270000000 heap 0x4030000000 alias 0x4010000000 stack 0x4020000000
+[dm] >>> nnMain
+ATTENTION: default value of option pan_force_enable_shader_atomics overridden by environment.
+WARNING: panvk is not a conformant Vulkan implementation, testing use only.
+[dm] [vk] PanVK: window buffers in a linear layout (MESA_GRALLOC_LINEAR=1)
+[dm] [vk] PanVK: vertex-stage stores on (pan_force_enable_shader_atomics=true; DM_VK_PANVK_VSTORES=0: the driver's default)
+[dm] [vk] fragment shader barycentrics: not in this driver (shaders that read them get the interpolated attribute: vka_spv_bary_flatten)
+[dm] [vk] switch DM_VK_MALI_STAGING is read but has no line in vka_switches.h
+[dm] [vk] res scale: depth and stencil formats of this device: D16 blit, X8D24 blit, D32F blit, S8 blit, D24S8 blit, D32FS8 blit (a scaled depth target keeps its content across a change of scale only with a blit)
+[dm] audio sync: the sound follows the game's pace within 1 % (DM_AUDIO_FOLLOW=1; 2 follows in full, 0 off)
+[nxlaunch] [overlay] throttle green: thermal status 0, headroom 0.37, CPU caps (MHz) 0/2100 0/3000 0/3250
+[dm] [RED] vk: no shader library at <path>; the shader layer (<path> makes each shader the game asks for while it runs, and the draws and dispatches that need one are skipped until it has it
+[dm] [vk] prewarm pick (DM_VK_PREWARM_PICK): 246 of 247 keys made ahead (sessions >= 1 of max 3, or >= 50 ms, or heavy); 1 left to first use
+[dm] [vk] switch DM_VK_VS_PRECISE is read but has no line in vka_switches.h
+[dm] [vk] vertex shader 2cf77a16034beba8: 23 float results made NoContraction (DM_VK_VS_PRECISE)
+[dm] [vk] vertex shader 746709ab0dfcd71d: 27 float results made NoContraction (DM_VK_VS_PRECISE)
+[dm] [vk] vertex shader 9b5d9e2a4e829b7e: 53 float results made NoContraction (DM_VK_VS_PRECISE)
+[dm] [vk] switch DM_VK_ATTR_FLAT is read but has no line in vka_switches.h
+[dm] [vk] pixel shader 0305b7cf139beb25: no per-vertex reads to rewrite (DM_VK_BARY_FLATTEN)
+[dm] [vk] pixel shader 9a7810e5f632fda0: no per-vertex reads to rewrite (DM_VK_BARY_FLATTEN)
+[dm] [vk] vertex shader 746709ab0dfcd71d: 27 float results made NoContraction (DM_VK_VS_PRECISE)
+[dm] [vk] pixel shader 4926354d77536ecb: 1 early discard ahead of implicit derivatives made demotion to a helper invocation (DM_VK_KILL_DEMOTE=0: as built)
+[dm] [vk] pixel shader 4926354d77536ecb: 1 early discard ahead of implicit derivatives made demotion to a helper invocation (DM_VK_KILL_DEMOTE=0: as built)
+[dm] [vk] pixel shader 9104479a68d02b38: 1 early discard ahead of implicit derivatives made demotion to a helper invocation (DM_VK_KILL_DEMOTE=0: as built)
+[dm] [vk] pixel shader 9104479a68d02b38: 1 early discard ahead of implicit derivatives made demotion to a helper invocation (DM_VK_KILL_DEMOTE=0: as built)
+[dm] [vk] pixel shader 92be8403a8387f69: 1 early discard ahead of implicit derivatives made demotion to a helper invocation (DM_VK_KILL_DEMOTE=0: as built)
+[dm] [vk] pixel shader 92be8403a8387f69: 1 early discard ahead of implicit derivatives made demotion to a helper invocation (DM_VK_KILL_DEMOTE=0: as built)
+[dm] [vk] pixel shader 449a5c15dc8be25a: 1 early discard ahead of implicit derivatives made demotion to a helper invocation (DM_VK_KILL_DEMOTE=0: as built)
+[dm] [vk] pixel shader 449a5c15dc8be25a: 1 early discard ahead of implicit derivatives made demotion to a helper invocation (DM_VK_KILL_DEMOTE=0: as built)
+[dm] [vk] prepare: the game goes on (every key checked) after 0.2 s: 246 of 246 pipeline keys checked, 246 made, 0 already in the pipeline cache, 0 incompatible, 0 left for the frame path
+[dm] [vk] memory after the boot hold: anonymous 264 -> 258 MiB (the compiles' free heap given back in 1 ms); prediction store written out and out of the page cache in 0 ms
+[dm] [vk] submission slots: 8, up to 64 while a frame waits for its own (DM_VK_SUB_SLOTS, restart, 8 to 64)
+[dm] [vk] switch DM_VK_REUP_ALL is read but has no line in vka_switches.h
+[dm] [vk] switch DM_VK_UPLOAD_BATCH_CMDS: default 256 at a call site, 0 (0) in vka_switches.h
+[dm] [vk] switch DM_VK_TILED_WB is read but has no line in vka_switches.h
+[dm] [vk] switch DM_VK_RT_FS_LOG is read but has no line in vka_switches.h
+[dm] [vk] switch DM_VK_SHOW_RT is read but has no line in vka_switches.h
+[dm] [longframe] frame 2 (4.02 s) whole frame 447.8 ms, submit+present 0.0 ms, GPU 0.9 ms (busy; span 0.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5941257198121; waits: GPU fences 68.3, acquire 0.0; this thread's CPU 0.6, process CPU 99.3; page faults 1 major / 1670 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (l…
+[nxlaunch] [nxlaunch] game mode: category game; system game mode standard; game state calls 2 (gameplay)
+[dm] [vk] fps: 60.0 game frames a second (16.7 ms), 60.0 presented
+[dm] [longframe] frame 71 (5.21 s) whole frame 107.2 ms, submit+present 0.1 ms, GPU 1.6 ms (busy; span 1.6 ms, 0.0 waiting for the recording); busiest threads over 254 ms: '0x1002 Resource' 228, 'vk-present' 33, 'vk-replay' 30; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5942449632891; waits: GPU fences 14.8, acquire 14.7; this thread's CPU 1.3, process CPU 136.1; page faults 1 major /…
+[dm] [longframe] frame 101 (5.75 s) whole frame 94.1 ms, submit+present 0.1 ms, GPU 1.7 ms (busy; span 1.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5942980846429; waits: GPU fences 13.1, acquire 13.0; this thread's CPU 1.1, process CPU 117.9; page faults 1 major / 9809 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 79.…
+[dm] [longframe] frame 132 (6.28 s) whole frame 80.8 ms, submit+present 0.1 ms, GPU 1.7 ms (busy; span 1.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5943514116198; waits: GPU fences 14.4, acquire 14.2; this thread's CPU 1.1, process CPU 110.4; page faults 1 major / 7435 minor; files: read 12.1 MB 1.5 ms, opens 42.3 ms; write faults 0; guest waits 6…
+[dm] [longframe] frame 165 (6.86 s) whole frame 116.2 ms, submit+present 0.1 ms, GPU 1.8 ms (busy; span 1.8 ms, 0.0 waiting for the recording); busiest threads over 127 ms: '0x1002 Resource' 118, 'vk-keep' 16, 'vk-present' 12; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5944098714737; waits: GPU fences 15.5, acquire 15.0; this thread's CPU 1.2, process CPU 167.7; page faults 1 major /…
+[dm] [longframe] frame 200 (7.45 s) whole frame 67.5 ms, submit+present 0.1 ms, GPU 1.8 ms (busy; span 1.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5944684729506; waits: GPU fences 15.4, acquire 14.9; this thread's CPU 1.3, process CPU 105.1; page faults 1 major / 5642 minor; files: read 13.6 MB 3.1 ms, opens 49.2 ms; write faults 0; guest waits 5…
+[dm] [longframe] frame 213 (7.62 s) whole frame 23.1 ms, submit+present 0.4 ms, GPU 1.7 ms (busy; span 1.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5944856600891; waits: GPU fences 15.4, acquire 15.3; this thread's CPU 1.4, process CPU 43.8; page faults 0 major / 514 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (…
+[dm] [longframe] frame 229 (7.92 s) whole frame 53.8 ms, submit+present 0.1 ms, GPU 1.8 ms (busy; span 1.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5945155908814; waits: GPU fences 13.5, acquire 13.4; this thread's CPU 0.8, process CPU 59.5; page faults 1 major / 5853 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 38.9…
+[dm] [longframe] frame 259 (8.44 s) whole frame 70.4 ms, submit+present 0.1 ms, GPU 1.6 ms (busy; span 1.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5945671886429; waits: GPU fences 14.4, acquire 13.9; this thread's CPU 1.2, process CPU 93.5; page faults 1 major / 6409 minor; files: read 11.9 MB 1.2 ms, opens 42.6 ms; write faults 0; guest waits 54…
+[dm] [nvn] timing up to frame 300: frame time p50 16.57 / p95 18.98 / max 447.83 ms (299 frames); frame work p50 16.36 / p95 18.82 / max 116.03 ms (299 frames); NVN submit+present p50 0.08 / p95 1.15 / max 378.90 ms (299 frames); GPU p50 1.60 / p95 2.38 / max 48.13 ms (292 frames);
+[dm] [vk] switch DM_VK_GPL_PAR_FS is read but has no line in vka_switches.h
+[dm] [longframe] frame 293 (9.00 s) whole frame 72.6 ms, submit+present 0.1 ms, GPU 2.6 ms (busy; span 2.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5946240361737; waits: GPU fences 14.6, acquire 14.4; this thread's CPU 1.4, process CPU 103.1; page faults 1 major / 5593 minor; files: read 1.2 MB 0.1 ms, opens 7.3 ms; write faults 0; guest waits 56.…
+[dm] [vk] present latency: last submission to screen p50/p90 79.3/93.0 ms over 300 frames (DM_VK_PRESENT_ORDER=1)
+[dm] [longframe] frame 310 (9.24 s) whole frame 24.9 ms, submit+present 0.4 ms, GPU 21.9 ms (busy; span 21.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5946475882352; waits: GPU fences 14.8, acquire 14.3; this thread's CPU 4.2, process CPU 38.0; page faults 0 major / 364 minor; files: read 5.1 MB 1.6 ms, opens 21.5 ms; write faults 0; guest waits 0.…
+[dm] [longframe] frame 311 (9.28 s) whole frame 44.4 ms, submit+present 10.8 ms, GPU 17.9 ms (busy; span 17.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 6 first + 0 re-uploads, 29.6 MB / 39.8 ms; draws with a hybrid pipeline 0; frame_end_ns=5946520311275; waits: GPU fences 6.2, acquire 6.0; this thread's CPU 2.6, process CPU 129.7; page faults 0 major / 131 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0…
+[dm] [longframe] frame 312 (9.39 s) whole frame 101.2 ms, submit+present 0.6 ms, GPU 17.3 ms (busy; span 17.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 1 first + 0 re-uploads, 0.0 MB / 0.2 ms; draws with a hybrid pipeline 0; frame_end_ns=5946621522429; waits: GPU fences 86.2, acquire 0.0; this thread's CPU 2.8, process CPU 47.7; page faults 0 major / 145 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0…
+[dm] [longframe] frame 317 (9.49 s) whole frame 42.3 ms, submit+present 0.4 ms, GPU 8.6 ms (busy; span 8.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5946722944199; waits: GPU fences 38.4, acquire 0.0; this thread's CPU 2.5, process CPU 18.3; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (lo…
+[dm] [longframe] frame 325 (9.61 s) whole frame 37.5 ms, submit+present 0.4 ms, GPU 10.7 ms (busy; span 10.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5946845404199; waits: GPU fences 14.1, acquire 0.0; this thread's CPU 2.5, process CPU 22.2; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (…
+[dm] [longframe] frame 328 (9.68 s) whole frame 39.0 ms, submit+present 0.6 ms, GPU 13.0 ms (busy; span 13.0 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5946912952199; waits: GPU fences 15.7, acquire 0.0; this thread's CPU 2.5, process CPU 16.0; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (…
+[dm] [longframe] frame 331 (9.74 s) whole frame 33.2 ms, submit+present 0.3 ms, GPU 13.3 ms (busy; span 13.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5946976919968; waits: GPU fences 13.2, acquire 0.0; this thread's CPU 2.2, process CPU 18.7; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (…
+[dm] [longframe] frame 345 (9.97 s) whole frame 27.3 ms, submit+present 0.2 ms, GPU 13.3 ms (busy; span 13.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947209845122; waits: GPU fences 14.0, acquire 0.0; this thread's CPU 2.2, process CPU 17.8; page faults 0 major / 9 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 2.6 (l…
+[dm] [longframe] frame 347 (10.01 s) whole frame 24.4 ms, submit+present 0.2 ms, GPU 13.5 ms (busy; span 13.5 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947242112506; waits: GPU fences 12.6, acquire 0.0; this thread's CPU 2.0, process CPU 18.9; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.2…
+[dm] [longframe] frame 351 (10.07 s) whole frame 25.8 ms, submit+present 0.5 ms, GPU 13.2 ms (busy; span 13.2 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947309315583; waits: GPU fences 14.6, acquire 0.0; this thread's CPU 2.2, process CPU 17.3; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0…
+[dm] [longframe] frame 355 (10.14 s) whole frame 24.6 ms, submit+present 0.3 ms, GPU 13.9 ms (busy; span 13.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947376703583; waits: GPU fences 13.5, acquire 0.0; this thread's CPU 2.3, process CPU 15.1; page faults 0 major / 9 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 2.4 (…
+[dm] [longframe] frame 369 (10.37 s) whole frame 23.5 ms, submit+present 0.2 ms, GPU 12.9 ms (busy; span 12.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947606893737; waits: GPU fences 14.2, acquire 0.0; this thread's CPU 1.7, process CPU 17.3; page faults 0 major / 11 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.9…
+[dm] [longframe] frame 371 (10.40 s) whole frame 23.1 ms, submit+present 2.7 ms, GPU 12.4 ms (busy; span 12.4 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947639313737; waits: GPU fences 13.6, acquire 0.0; this thread's CPU 2.0, process CPU 17.1; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.2…
+[dm] [longframe] frame 383 (10.61 s) whole frame 26.5 ms, submit+present 0.2 ms, GPU 13.2 ms (busy; span 13.2 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947842341429; waits: GPU fences 14.2, acquire 0.0; this thread's CPU 1.9, process CPU 17.6; page faults 0 major / 9 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.3 (…
+[dm] [longframe] frame 385 (10.64 s) whole frame 23.8 ms, submit+present 0.3 ms, GPU 12.9 ms (busy; span 12.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947875503583; waits: GPU fences 14.8, acquire 0.0; this thread's CPU 2.6, process CPU 20.4; page faults 0 major / 9 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 1.2 (…
+[dm] [longframe] frame 389 (10.70 s) whole frame 25.3 ms, submit+present 1.0 ms, GPU 12.6 ms (busy; span 12.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947939242352; waits: GPU fences 13.3, acquire 0.0; this thread's CPU 2.0, process CPU 17.6; page faults 0 major / 9 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 1.1 (…
+[dm] [longframe] frame 391 (10.74 s) whole frame 27.3 ms, submit+present 0.2 ms, GPU 12.8 ms (busy; span 12.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5947975466660; waits: GPU fences 13.7, acquire 0.0; this thread's CPU 2.0, process CPU 18.0; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0…
+[dm] [longframe] frame 393 (10.77 s) whole frame 23.5 ms, submit+present 0.3 ms, GPU 12.9 ms (busy; span 12.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5948005999660; waits: GPU fences 12.9, acquire 0.0; this thread's CPU 2.3, process CPU 15.1; page faults 0 major / 9 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 1.5 (…
+[dm] [longframe] frame 395 (10.80 s) whole frame 26.2 ms, submit+present 0.2 ms, GPU 12.6 ms (busy; span 12.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5948040262045; waits: GPU fences 13.7, acquire 0.0; this thread's CPU 2.4, process CPU 17.7; page faults 0 major / 9 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.7 (…
+[dm] [longframe] frame 397 (10.84 s) whole frame 25.7 ms, submit+present 2.2 ms, GPU 13.5 ms (busy; span 13.5 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5948072886352; waits: GPU fences 13.2, acquire 0.0; this thread's CPU 2.4, process CPU 21.7; page faults 0 major / 9 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.1 (…
+[dm] [longframe] frame 418 (11.17 s) whole frame 10.1 ms, submit+present 0.3 ms, GPU 17.9 ms (busy; span 17.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5948407083583; waits: GPU fences 6.9, acquire 5.4; this thread's CPU 1.7, process CPU 12.3; page faults 0 major / 10 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (…
+[dm] [longframe] frame 420 (11.22 s) whole frame 33.3 ms, submit+present 0.2 ms, GPU 13.6 ms (busy; span 13.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5948456917122; waits: GPU fences 20.1, acquire 0.0; this thread's CPU 1.1, process CPU 10.5; page faults 0 major / 13 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.1…
+[dm] [longframe] frame 426 (11.34 s) whole frame 53.2 ms, submit+present 0.6 ms, GPU 66.5 ms (busy; span 66.5 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5948578258353; waits: GPU fences 10.3, acquire 10.3; this thread's CPU 7.8, process CPU 45.1; page faults 0 major / 524 minor; files: read 0.9 MB 0.1 ms, opens 15.0 ms; write faults 257; guest waits…
+[dm] [longframe] frame 427 (11.38 s) whole frame 32.3 ms, submit+present 176.7 ms, GPU 40.6 ms (busy; span 40.6 ms, 0.0 waiting for the recording); busiest threads over 391 ms: 'vk-replay' 193, 'vk-upload' 91, 'vk-upload' 74; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 26 first + 1 re-uploads, 196.9 MB / 135.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5948610559891; waits: GPU fences 0.0, acquire 0.0; this thread's CPU 3.6, process CPU 529.8; page faults 0 major…
+[dm] [longframe] frame 428 (11.88 s) whole frame 509.8 ms, submit+present 0.7 ms, GPU 41.1 ms (busy; span 41.1 ms, 0.0 waiting for the recording); busiest threads over 473 ms: 'vk-replay' 131, 'vk-stage' 50, 'vk-upload' 50; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 8 first + 0 re-uploads, 0.2 MB / 1.4 ms; draws with a hybrid pipeline 0; frame_end_ns=5949120397814; waits: GPU fences 325.6, acquire 0.0; this thread's CPU 2.3, process CPU 91.0; page faults 0 major / 89 m…
+[dm] [longframe] frame 429 (11.93 s) whole frame 42.5 ms, submit+present 0.5 ms, GPU 42.5 ms (busy; span 42.5 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949162860891; waits: GPU fences 38.0, acquire 0.0; this thread's CPU 2.1, process CPU 21.6; page faults 0 major / 62 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 0.…
+[dm] [longframe] frame 430 (11.97 s) whole frame 45.5 ms, submit+present 0.8 ms, GPU 40.3 ms (busy; span 40.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949208367968; waits: GPU fences 38.2, acquire 0.0; this thread's CPU 2.3, process CPU 27.8; page faults 0 major / 76 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 0.6…
+[dm] [longframe] frame 431 (12.02 s) whole frame 46.3 ms, submit+present 1.2 ms, GPU 42.2 ms (busy; span 42.2 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5949254630429; waits: GPU fences 36.5, acquire 0.0; this thread's CPU 3.8, process CPU 29.1; page faults 0 major / 56 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 0.…
+[dm] [longframe] frame 432 (12.06 s) whole frame 38.2 ms, submit+present 0.7 ms, GPU 42.0 ms (busy; span 42.0 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949292853429; waits: GPU fences 31.8, acquire 0.0; this thread's CPU 2.8, process CPU 28.2; page faults 0 major / 61 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 2.1…
+[dm] [longframe] frame 433 (12.10 s) whole frame 44.1 ms, submit+present 0.5 ms, GPU 43.7 ms (busy; span 43.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949336943968; waits: GPU fences 37.1, acquire 0.0; this thread's CPU 1.9, process CPU 27.2; page faults 0 major / 69 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 2.…
+[dm] [longframe] frame 434 (12.14 s) whole frame 42.6 ms, submit+present 0.6 ms, GPU 41.8 ms (busy; span 41.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.3 ms; draws with a hybrid pipeline 0; frame_end_ns=5949379588814; waits: GPU fences 37.2, acquire 0.0; this thread's CPU 2.1, process CPU 27.4; page faults 0 major / 61 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 2.2…
+[dm] [longframe] frame 435 (12.19 s) whole frame 43.8 ms, submit+present 0.7 ms, GPU 43.6 ms (busy; span 43.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949423434660; waits: GPU fences 38.7, acquire 0.0; this thread's CPU 2.3, process CPU 22.6; page faults 0 major / 56 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 0.…
+[dm] [longframe] frame 436 (12.24 s) whole frame 50.0 ms, submit+present 0.9 ms, GPU 42.9 ms (busy; span 42.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949473478353; waits: GPU fences 38.3, acquire 0.0; this thread's CPU 4.1, process CPU 35.9; page faults 0 major / 59 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 4.9…
+[dm] [longframe] frame 437 (12.28 s) whole frame 46.1 ms, submit+present 1.9 ms, GPU 47.7 ms (busy; span 47.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949519542353; waits: GPU fences 33.2, acquire 0.0; this thread's CPU 5.6, process CPU 36.8; page faults 0 major / 29 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 4.…
+[dm] [longframe] frame 438 (12.33 s) whole frame 42.6 ms, submit+present 1.2 ms, GPU 46.2 ms (busy; span 46.2 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.4 ms; draws with a hybrid pipeline 0; frame_end_ns=5949562142429; waits: GPU fences 31.4, acquire 0.0; this thread's CPU 4.6, process CPU 36.4; page faults 0 major / 6 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 3.3 (…
+[dm] [longframe] frame 439 (12.38 s) whole frame 48.4 ms, submit+present 0.9 ms, GPU 48.8 ms (busy; span 48.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949610498353; waits: GPU fences 38.4, acquire 0.0; this thread's CPU 4.6, process CPU 35.7; page faults 0 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 1.1…
+[dm] [longframe] frame 440 (12.42 s) whole frame 46.9 ms, submit+present 0.7 ms, GPU 46.6 ms (busy; span 46.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949657388506; waits: GPU fences 37.5, acquire 0.0; this thread's CPU 3.7, process CPU 43.7; page faults 0 major / 1 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 4.0 (…
+[dm] [longframe] frame 441 (12.48 s) whole frame 53.6 ms, submit+present 0.9 ms, GPU 48.0 ms (busy; span 48.0 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949710953737; waits: GPU fences 40.9, acquire 0.0; this thread's CPU 4.5, process CPU 40.8; page faults 0 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 6.1…
+[dm] [longframe] frame 442 (12.52 s) whole frame 44.6 ms, submit+present 0.8 ms, GPU 46.8 ms (busy; span 46.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949755506122; waits: GPU fences 35.2, acquire 0.0; this thread's CPU 3.9, process CPU 41.2; page faults 0 major / 2 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 4.4 (…
+[dm] [longframe] frame 443 (12.57 s) whole frame 51.9 ms, submit+present 1.2 ms, GPU 48.9 ms (busy; span 48.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949807388814; waits: GPU fences 39.9, acquire 0.0; this thread's CPU 3.9, process CPU 39.4; page faults 0 major / 12 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 3.…
+[dm] [longframe] frame 444 (12.62 s) whole frame 45.2 ms, submit+present 1.1 ms, GPU 47.6 ms (busy; span 47.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.2 ms; draws with a hybrid pipeline 0; frame_end_ns=5949852593430; waits: GPU fences 36.2, acquire 0.0; this thread's CPU 4.3, process CPU 45.5; page faults 0 major / 3 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 1.5 (…
+[dm] [longframe] frame 445 (12.67 s) whole frame 55.6 ms, submit+present 2.1 ms, GPU 48.9 ms (busy; span 48.9 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5949908222122; waits: GPU fences 40.9, acquire 0.0; this thread's CPU 6.0, process CPU 55.8; page faults 0 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 7.0…
+[dm] [longframe] frame 446 (12.72 s) whole frame 46.7 ms, submit+present 1.2 ms, GPU 47.4 ms (busy; span 47.4 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 1.1 MB / 0.2 ms; draws with a hybrid pipeline 0; frame_end_ns=5949954940814; waits: GPU fences 34.3, acquire 0.0; this thread's CPU 4.9, process CPU 40.4; page faults 0 major / 6 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 5.8 (…
+[dm] [longframe] frame 447 (12.77 s) whole frame 53.6 ms, submit+present 2.0 ms, GPU 49.4 ms (busy; span 49.4 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5950008530430; waits: GPU fences 37.9, acquire 0.0; this thread's CPU 5.5, process CPU 47.4; page faults 0 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 7.6…
+[dm] [longframe] frame 449 (12.87 s) whole frame 59.7 ms, submit+present 1.5 ms, GPU 49.3 ms (busy; span 49.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 1 re-uploads, 0.0 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5950105228276; waits: GPU fences 46.4, acquire 0.0; this thread's CPU 5.5, process CPU 43.8; page faults 0 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 280; guest waits 5.0…
+[dm] [vk] edge late: frame=465 sec=10.02 skipped=0 dirty=0 dirty_ms=0.00 extra_max=0 extra_max_ms=0.00
+[dm] [vk] ahead group: frame=465 sec=10.02 groups=0 ids=0 eligible=0 queued=0 MiB=0.00 dup=0 suppressed=0 cap=0 drops=0 stale=0 reads=0 covered=0 started=0 lead_ms=0.000 issue_ms=0.000 major=0 minor=0 helper_major=0 helper_minor=0 upload_ms=0.00 covered_ms=0.00 mode=1
+[dm] [longframe] frame 513 (14.46 s) whole frame 25.6 ms, submit+present 0.2 ms, GPU 14.6 ms (busy; span 14.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5951698711968; waits: GPU fences 14.8, acquire 10.9; this thread's CPU 4.5, process CPU 18.3; page faults 0 major / 53 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 0.1…
+[dm] [longframe] frame 515 (14.49 s) whole frame 22.0 ms, submit+present 0.4 ms, GPU 17.4 ms (busy; span 17.4 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 1 first + 1 re-uploads, 2.7 MB / 3.5 ms; draws with a hybrid pipeline 0; frame_end_ns=5951728583891; waits: GPU fences 14.5, acquire 11.0; this thread's CPU 1.6, process CPU 33.6; page faults 0 major / 870 minor; files: read 2.8 MB 1.4 ms, opens 11.1 ms; write faults 514; guest waits…
+[dm] [longframe] frame 522 (14.63 s) whole frame 35.3 ms, submit+present 0.4 ms, GPU 15.0 ms (busy; span 15.0 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 2 re-uploads, 0.7 MB / 0.1 ms; draws with a hybrid pipeline 0; frame_end_ns=5951867008507; waits: GPU fences 17.0, acquire 0.0; this thread's CPU 2.7, process CPU 21.9; page faults 0 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 9; guest waits 1.4 (…
+[dm] [longframe] frame 542 (14.99 s) whole frame 45.8 ms, submit+present 3.3 ms, GPU 147.3 ms (busy; span 1279.0 ms, 1131.8 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5952223907583; waits: GPU fences 13.6, acquire 0.0; this thread's CPU 23.9, process CPU 57.3; page faults 0 major / 495 minor; files: read 1.2 MB 0.1 ms, opens 7.2 ms; write faults 259; guest…
+[dm] [longframe] frame 543 (15.01 s) whole frame 25.9 ms, submit+present 3511.1 ms, GPU 39.1 ms (busy; span 39.1 ms, 0.0 waiting for the recording); busiest threads over 3611 ms: 'vk-replay' 1047, 'vk-upload' 538, 'vk-upload' 488; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 125 first + 3 re-uploads, 1193.0 MB / 821.8 ms; draws with a hybrid pipeline 0; frame_end_ns=5952249846122; waits: GPU fences 0.0, acquire 0.0; this thread's CPU 4.3, process CPU 3690.0; page faults…
+[dm] [longframe] frame 544 (19.31 s) whole frame 4292.2 ms, submit+present 0.4 ms, GPU 51.4 ms (busy; span 51.4 ms, 0.0 waiting for the recording); busiest threads over 871 ms: 'id.evolved:game' 212, 'vk-replay' 94, '0x1001 main thr' 91; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 2 first + 0 re-uploads, 3.9 MB / 7.7 ms; draws with a hybrid pipeline 0; frame_end_ns=5956542092891; waits: GPU fences 686.3, acquire 0.0; this thread's CPU 90.2, process CPU 498.6; page fault…
+[dm] [longframe] frame 545 (19.31 s) whole frame 4.4 ms, submit+present 4.7 ms, GPU 47.3 ms (busy; span 47.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956546445507; waits: GPU fences 0.0, acquire 0.0; this thread's CPU 3.4, process CPU 13.9; page faults 76 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.2 (l…
+[dm] [longframe] frame 546 (19.38 s) whole frame 64.3 ms, submit+present 0.9 ms, GPU 45.7 ms (busy; span 45.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956610759891; waits: GPU fences 49.1, acquire 0.0; this thread's CPU 3.2, process CPU 31.5; page faults 5 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 6.3 (…
+[dm] [longframe] frame 547 (19.42 s) whole frame 43.5 ms, submit+present 0.7 ms, GPU 44.7 ms (busy; span 44.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 2 first + 0 re-uploads, 0.4 MB / 7.8 ms; draws with a hybrid pipeline 0; frame_end_ns=5956654296891; waits: GPU fences 37.3, acquire 0.0; this thread's CPU 3.4, process CPU 44.8; page faults 24 major / 29 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 2.0…
+[dm] [longframe] frame 548 (19.46 s) whole frame 45.4 ms, submit+present 0.7 ms, GPU 44.7 ms (busy; span 44.7 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956699699968; waits: GPU fences 41.1, acquire 0.0; this thread's CPU 3.0, process CPU 28.2; page faults 5 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.1 (…
+[dm] [longframe] frame 549 (19.55 s) whole frame 86.4 ms, submit+present 1.3 ms, GPU 45.6 ms (busy; span 45.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956786112276; waits: GPU fences 78.8, acquire 0.0; this thread's CPU 4.5, process CPU 122.4; page faults 8 major / 135 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 1.…
+[dm] [longframe] frame 550 (19.56 s) whole frame 5.9 ms, submit+present 3.7 ms, GPU 45.1 ms (busy; span 45.1 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956791994045; waits: GPU fences 1.3, acquire 0.0; this thread's CPU 2.8, process CPU 19.0; page faults 1 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (lo…
+[dm] [longframe] frame 551 (19.62 s) whole frame 58.6 ms, submit+present 1.2 ms, GPU 44.6 ms (busy; span 44.6 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956850590968; waits: GPU fences 44.2, acquire 0.0; this thread's CPU 4.9, process CPU 35.8; page faults 7 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 3.8 (…
+[dm] [longframe] frame 552 (19.66 s) whole frame 43.9 ms, submit+present 0.8 ms, GPU 45.8 ms (busy; span 45.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956894530430; waits: GPU fences 35.3, acquire 0.0; this thread's CPU 3.5, process CPU 27.3; page faults 0 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 3.7 (…
+[dm] [longframe] frame 553 (19.71 s) whole frame 51.5 ms, submit+present 1.4 ms, GPU 46.3 ms (busy; span 46.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956946063353; waits: GPU fences 37.2, acquire 0.0; this thread's CPU 5.6, process CPU 39.5; page faults 1 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 7.7 (…
+[dm] [longframe] frame 554 (19.75 s) whole frame 40.3 ms, submit+present 1.4 ms, GPU 44.5 ms (busy; span 44.5 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5956986316199; waits: GPU fences 32.6, acquire 0.0; this thread's CPU 5.6, process CPU 30.4; page faults 0 major / 2 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (…
+[dm] [longframe] frame 555 (19.80 s) whole frame 44.3 ms, submit+present 0.5 ms, GPU 45.2 ms (busy; span 45.2 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5957030663891; waits: GPU fences 40.5, acquire 0.0; this thread's CPU 2.4, process CPU 29.5; page faults 10 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.2…
+[dm] [longframe] frame 556 (19.84 s) whole frame 48.2 ms, submit+present 0.9 ms, GPU 45.5 ms (busy; span 45.5 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5957078890353; waits: GPU fences 41.6, acquire 0.0; this thread's CPU 4.0, process CPU 24.1; page faults 1 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.1 (…
+[dm] [longframe] frame 557 (19.89 s) whole frame 46.8 ms, submit+present 1.3 ms, GPU 43.3 ms (busy; span 43.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5957125644584; waits: GPU fences 39.8, acquire 0.0; this thread's CPU 4.9, process CPU 33.8; page faults 1 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.0 (…
+[dm] [longframe] frame 558 (19.94 s) whole frame 50.7 ms, submit+present 0.9 ms, GPU 45.8 ms (busy; span 45.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5957176375661; waits: GPU fences 39.7, acquire 0.0; this thread's CPU 5.2, process CPU 50.5; page faults 2 major / 14 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 4.8…
+[dm] [longframe] frame 559 (19.99 s) whole frame 45.7 ms, submit+present 0.9 ms, GPU 45.1 ms (busy; span 45.1 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5957222063584; waits: GPU fences 33.6, acquire 0.0; this thread's CPU 4.9, process CPU 43.6; page faults 5 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 6.3 (…
+[dm] [longframe] frame 560 (20.08 s) whole frame 90.6 ms, submit+present 0.7 ms, GPU 45.5 ms (busy; span 45.5 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5957312674738; waits: GPU fences 86.5, acquire 0.0; this thread's CPU 3.0, process CPU 114.7; page faults 3 major / 5 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.3…
+[dm] [longframe] frame 562 (20.14 s) whole frame 60.7 ms, submit+present 1.3 ms, GPU 43.8 ms (busy; span 43.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5957378857738; waits: GPU fences 45.4, acquire 0.0; this thread's CPU 5.2, process CPU 41.3; page faults 0 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 7.8 (…
+[dm] [vk] fps: 21.5 game frames a second (46.5 ms), 21.5 presented
+[dm] [vk] present latency: last submission to screen p50/p90 81.4/95.4 ms over 300 frames (DM_VK_PRESENT_ORDER=1)
+[dm] [longframe] frame 608 (22.30 s) whole frame 66.5 ms, submit+present 1.4 ms, GPU 48.3 ms (busy; span 48.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5959532851276; waits: GPU fences 47.3, acquire 0.0; this thread's CPU 6.0, process CPU 51.8; page faults 1 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 10.2…
+[dm] [vk] edge late: frame=635 sec=10.02 skipped=0 dirty=0 dirty_ms=0.00 extra_max=0 extra_max_ms=0.00
+[dm] [vk] ahead group: frame=635 sec=10.02 groups=0 ids=0 eligible=0 queued=0 MiB=0.00 dup=0 suppressed=0 cap=0 drops=0 stale=0 reads=0 covered=0 started=0 lead_ms=0.000 issue_ms=0.000 major=0 minor=0 helper_major=0 helper_minor=0 upload_ms=0.00 covered_ms=0.00 mode=1
+[dm] [longframe] frame 705 (25.47 s) whole frame 28.3 ms, submit+present 0.2 ms, GPU 7.0 ms (busy; span 7.0 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5962704248276; waits: GPU fences 23.2, acquire 4.4; this thread's CPU 1.7, process CPU 16.1; page faults 2 major / 0 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 0.3 (lo…
+[dm] [longframe] frame 780 (26.72 s) whole frame 39.5 ms, submit+present 0.2 ms, GPU 6.2 ms (busy; span 6.2 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5963958250738; waits: GPU fences 14.6, acquire 14.4; this thread's CPU 17.5, process CPU 52.1; page faults 595 major / 2411 minor; files: read 1.1 MB 1.9 ms, opens 9.9 ms; write faults 0; guest waits…
+[dm] [longframe] frame 793 (26.98 s) whole frame 83.3 ms, submit+present 0.1 ms, GPU 6.4 ms (busy; span 6.4 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5964218823046; waits: GPU fences 14.5, acquire 14.3; this thread's CPU 1.5, process CPU 110.1; page faults 530 major / 6200 minor; files: read 10.6 MB 5.1 ms, opens 0.0 ms; write faults 0; guest waits…
+[dm] [longframe] frame 831 (27.69 s) whole frame 142.3 ms, submit+present 0.2 ms, GPU 6.3 ms (busy; span 6.3 ms, 0.0 waiting for the recording); busiest threads over 291 ms: '0x1002 Resource' 267, 'vk-present' 34, 'vk-replay' 34; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5964928947969; waits: GPU fences 13.5, acquire 13.3; this thread's CPU 1.4, process CPU 186.3; page faults 69 majo…
+[dm] [longframe] frame 845 (27.89 s) whole frame 25.2 ms, submit+present 0.3 ms, GPU 6.3 ms (busy; span 6.3 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5965122274353; waits: GPU fences 15.5, acquire 15.3; this thread's CPU 9.0, process CPU 38.3; page faults 53 major / 1697 minor; files: read 2.3 MB 0.4 ms, opens 16.2 ms; write faults 0; guest waits 0…
+[dm] [longframe] frame 877 (28.55 s) whole frame 152.1 ms, submit+present 0.1 ms, GPU 6.3 ms (busy; span 6.3 ms, 0.0 waiting for the recording); busiest threads over 348 ms: '0x1002 Resource' 297, 'vk-replay' 47, 'vk-present' 46; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5965783459661; waits: GPU fences 14.4, acquire 14.2; this thread's CPU 1.4, process CPU 179.9; page faults 4 major…
+[dm] [vk] present latency: last submission to screen p50/p90 91.7/95.2 ms over 300 frames (DM_VK_PRESENT_ORDER=1)
+[dm] [longframe] frame 912 (29.52 s) whole frame 452.0 ms, submit+present 0.1 ms, GPU 7.7 ms (busy; span 7.7 ms, 0.0 waiting for the recording); busiest threads over 468 ms: '0x1001 main thr' 337, '0x1002 Resource' 81, '0x100d Thread_0' 27; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; frame_end_ns=5966757087892; waits: GPU fences 14.3, acquire 14.0; this thread's CPU 334.8, process CPU 508.4; page f…
+[dm] [vk] switch DM_VK_VP_LOG is read but has no line in vka_switches.h
+[dm] [RED] vk: GPU hang: the completion timeline wait returned -4 (the device is lost); fence 921 not reached in 0.0 s (the timeline at 920, 922 handed to the queue, 922 reserved): nothing more is submitted, every fence reads as done
+[dm] [vk] GPU state TU_OQ_WFI=0 done=920 queued=922 last_recorded=922 count_direct=0 count_mesh=0 predicate=0
+[dm] [vk] compute cache report: preparation hit=3 miss=0 unknown=0 typed=0 create_ms=0.4 failed=0
+[dm] [RED] vk: GPU hang: submission 921 (frame 921, queue serial 1): 1590 draws, 3 clears / copies, 0 skipped, recorded in 78.56 ms, its latest commit handed to the queue 1.00 s before
+[dm] [RED] vk: GPU hang visibility fence=921 queries=46 count_direct=0 count_mesh=0 predicate=0
+[dm] [RED] vk: GPU hang: submission 922 (frame 922, queue serial 1): 6 draws, 2 clears / copies, 0 skipped, recorded in 2.66 ms, its latest commit handed to the queue 1.00 s before
+[dm] [RED] vk: GPU hang visibility fence=922 queries=4 count_direct=0 count_mesh=0 predicate=0
+[dm] [RED] vk: GPU hang: the submission being recorded (frame 921) had handed 0 parts to the queue, 0 of them seen finished
+[dm] [RED] vk: GPU hang: the last 512 events of the GPU-wait trace (DM_VK_QS_TRACE), oldest first; times are before this line
+[dm] [vk] qtrace -4238.30 ms: queue 1 submission 807 (frame 806) taken
+[dm] [vk] qtrace -4235.84 ms: queue 1 submission 807 committed whole: timeline signal 807; GPU done to 805, 807 handed to the queue
+[dm] [vk] qtrace -4235.84 ms: present 807
+[dm] [vk] qtrace -4225.27 ms: queue 1 submission 0 (frame 807) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4221.56 ms: queue 1 submission 808 (frame 807) taken
+[dm] [vk] qtrace -4218.49 ms: queue 1 submission 808 committed whole: timeline signal 808; GPU done to 807, 808 handed to the queue
+[dm] [vk] qtrace -4218.49 ms: present 808
+[dm] [vk] qtrace -4208.72 ms: queue 1 submission 0 (frame 808) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4203.74 ms: queue 1 submission 809 (frame 808) taken
+[dm] [vk] qtrace -4201.33 ms: queue 1 submission 809 committed whole: timeline signal 809; GPU done to 808, 809 handed to the queue
+[dm] [vk] qtrace -4201.32 ms: present 809
+[dm] [vk] qtrace -4191.79 ms: queue 1 submission 0 (frame 809) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4187.54 ms: queue 1 submission 810 (frame 809) taken
+[dm] [vk] qtrace -4184.70 ms: queue 1 submission 810 committed whole: timeline signal 810; GPU done to 809, 810 handed to the queue
+[dm] [vk] qtrace -4184.69 ms: present 810
+[dm] [vk] qtrace -4175.37 ms: queue 1 submission 0 (frame 810) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4171.28 ms: queue 1 submission 811 (frame 810) taken
+[dm] [vk] qtrace -4168.10 ms: queue 1 submission 811 committed whole: timeline signal 811; GPU done to 810, 811 handed to the queue
+[dm] [vk] qtrace -4168.09 ms: present 811
+[dm] [vk] qtrace -4158.28 ms: queue 1 submission 0 (frame 811) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4153.28 ms: queue 1 submission 812 (frame 811) taken
+[dm] [vk] qtrace -4149.43 ms: queue 1 submission 812 committed whole: timeline signal 812; GPU done to 811, 812 handed to the queue
+[dm] [vk] qtrace -4149.41 ms: present 812
+[dm] [vk] qtrace -4141.21 ms: queue 1 submission 0 (frame 812) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4137.73 ms: queue 1 submission 813 (frame 812) taken
+[dm] [vk] qtrace -4134.74 ms: queue 1 submission 813 committed whole: timeline signal 813; GPU done to 812, 813 handed to the queue
+[dm] [vk] qtrace -4134.73 ms: present 813
+[dm] [vk] qtrace -4124.88 ms: queue 1 submission 0 (frame 813) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4120.73 ms: queue 1 submission 814 (frame 813) taken
+[dm] [vk] qtrace -4116.91 ms: queue 1 submission 814 committed whole: timeline signal 814; GPU done to 813, 814 handed to the queue
+[dm] [vk] qtrace -4116.90 ms: present 814
+[dm] [vk] qtrace -4108.63 ms: queue 1 submission 0 (frame 814) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4105.05 ms: queue 1 submission 815 (frame 814) taken
+[dm] [vk] qtrace -4101.94 ms: queue 1 submission 815 committed whole: timeline signal 815; GPU done to 814, 815 handed to the queue
+[dm] [vk] qtrace -4101.94 ms: present 815
+[dm] [vk] qtrace -4091.57 ms: queue 1 submission 0 (frame 815) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4086.82 ms: queue 1 submission 816 (frame 815) taken
+[dm] [vk] qtrace -4082.93 ms: queue 1 submission 816 committed whole: timeline signal 816; GPU done to 815, 816 handed to the queue
+[dm] [vk] qtrace -4082.91 ms: present 816
+[dm] [vk] qtrace -4074.92 ms: queue 1 submission 0 (frame 816) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4070.59 ms: queue 1 submission 817 (frame 816) taken
+[dm] [vk] qtrace -4067.04 ms: queue 1 submission 817 committed whole: timeline signal 817; GPU done to 816, 817 handed to the queue
+[dm] [vk] qtrace -4067.03 ms: present 817
+[dm] [vk] qtrace -4058.45 ms: queue 1 submission 0 (frame 817) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4053.94 ms: queue 1 submission 818 (frame 817) taken
+[dm] [vk] qtrace -4049.04 ms: queue 1 submission 818 committed whole: timeline signal 818; GPU done to 817, 818 handed to the queue
+[dm] [vk] qtrace -4049.02 ms: present 818
+[dm] [vk] qtrace -4041.57 ms: queue 1 submission 0 (frame 818) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4038.14 ms: queue 1 submission 819 (frame 818) taken
+[dm] [vk] qtrace -4034.84 ms: queue 1 submission 819 committed whole: timeline signal 819; GPU done to 818, 819 handed to the queue
+[dm] [vk] qtrace -4034.83 ms: present 819
+[dm] [vk] qtrace -4025.29 ms: queue 1 submission 0 (frame 819) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4021.01 ms: queue 1 submission 820 (frame 819) taken
+[dm] [vk] qtrace -4016.75 ms: queue 1 submission 820 committed whole: timeline signal 820; GPU done to 819, 820 handed to the queue
+[dm] [vk] qtrace -4016.74 ms: present 820
+[dm] [vk] qtrace -4008.59 ms: queue 1 submission 0 (frame 820) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -4005.41 ms: queue 1 submission 821 (frame 820) taken
+[dm] [vk] qtrace -4002.72 ms: queue 1 submission 821 committed whole: timeline signal 821; GPU done to 820, 821 handed to the queue
+[dm] [vk] qtrace -4002.71 ms: present 821
+[dm] [vk] qtrace -3992.11 ms: queue 1 submission 0 (frame 821) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3987.74 ms: queue 1 submission 822 (frame 821) taken
+[dm] [vk] qtrace -3984.73 ms: queue 1 submission 822 committed whole: timeline signal 822; GPU done to 821, 822 handed to the queue
+[dm] [vk] qtrace -3984.72 ms: present 822
+[dm] [vk] qtrace -3975.24 ms: queue 1 submission 0 (frame 822) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3970.47 ms: queue 1 submission 823 (frame 822) taken
+[dm] [vk] qtrace -3967.13 ms: queue 1 submission 823 committed whole: timeline signal 823; GPU done to 822, 823 handed to the queue
+[dm] [vk] qtrace -3967.12 ms: present 823
+[dm] [vk] qtrace -3958.62 ms: queue 1 submission 0 (frame 823) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3954.79 ms: queue 1 submission 824 (frame 823) taken
+[dm] [vk] qtrace -3950.64 ms: queue 1 submission 824 committed whole: timeline signal 824; GPU done to 823, 824 handed to the queue
+[dm] [vk] qtrace -3950.63 ms: present 824
+[dm] [vk] qtrace -3941.34 ms: queue 1 submission 0 (frame 824) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3938.42 ms: queue 1 submission 825 (frame 824) taken
+[dm] [vk] qtrace -3934.03 ms: queue 1 submission 825 committed whole: timeline signal 825; GPU done to 824, 825 handed to the queue
+[dm] [vk] qtrace -3934.01 ms: present 825
+[dm] [vk] qtrace -3925.33 ms: queue 1 submission 0 (frame 825) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3920.72 ms: queue 1 submission 826 (frame 825) taken
+[dm] [vk] qtrace -3917.46 ms: queue 1 submission 826 committed whole: timeline signal 826; GPU done to 825, 826 handed to the queue
+[dm] [vk] qtrace -3917.45 ms: present 826
+[dm] [vk] qtrace -3908.23 ms: queue 1 submission 0 (frame 826) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3903.60 ms: queue 1 submission 827 (frame 826) taken
+[dm] [vk] qtrace -3887.81 ms: queue 1 submission 827 committed whole: timeline signal 827; GPU done to 826, 827 handed to the queue
+[dm] [vk] qtrace -3887.77 ms: present 827
+[dm] [vk] qtrace -3887.73 ms: queue 1 submission 0 (frame 827) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3887.72 ms: queue 1 submission 828 (frame 827) taken
+[dm] [vk] qtrace -3883.28 ms: queue 1 submission 828 committed whole: timeline signal 828; GPU done to 826, 828 handed to the queue
+[dm] [vk] qtrace -3883.27 ms: present 828
+[dm] [vk] qtrace -3875.22 ms: queue 1 submission 0 (frame 828) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3870.76 ms: queue 1 submission 829 (frame 828) taken
+[dm] [vk] qtrace -3866.87 ms: queue 1 submission 829 committed whole: timeline signal 829; GPU done to 828, 829 handed to the queue
+[dm] [vk] qtrace -3866.85 ms: present 829
+[dm] [vk] qtrace -3858.13 ms: queue 1 submission 0 (frame 829) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3856.45 ms: queue 1 submission 830 (frame 829) taken
+[dm] [vk] qtrace -3839.03 ms: queue 1 submission 830 committed whole: timeline signal 830; GPU done to 829, 830 handed to the queue
+[dm] [vk] qtrace -3839.00 ms: present 830
+[dm] [vk] qtrace -3838.98 ms: queue 1 submission 0 (frame 830) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3838.98 ms: queue 1 submission 831 (frame 830) taken
+[dm] [vk] qtrace -3836.47 ms: queue 1 submission 831 committed whole: timeline signal 831; GPU done to 829, 831 handed to the queue
+[dm] [vk] qtrace -3836.46 ms: present 831
+[dm] [vk] qtrace -3825.32 ms: queue 1 submission 0 (frame 831) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3699.06 ms: queue 1 submission 832 (frame 831) taken
+[dm] [vk] qtrace -3694.57 ms: queue 1 submission 832 committed whole: timeline signal 832; GPU done to 831, 832 handed to the queue
+[dm] [vk] qtrace -3694.52 ms: present 832
+[dm] [vk] qtrace -3694.39 ms: queue 1 submission 0 (frame 832) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3694.38 ms: queue 1 submission 833 (frame 832) taken
+[dm] [vk] qtrace -3694.21 ms: a CPU thread blocks on fence 832
+[dm] [vk] qtrace -3690.40 ms: queue 1 submission 833 committed whole: timeline signal 833; GPU done to 831, 833 handed to the queue
+[dm] [vk] qtrace -3690.39 ms: present 833
+[dm] [vk] qtrace -3690.35 ms: queue 1 submission 0 (frame 833) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3685.23 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -3684.06 ms: queue 1 submission 834 (frame 833) taken
+[dm] [vk] qtrace -3683.78 ms: a CPU thread blocks on fence 833
+[dm] [vk] qtrace -3681.28 ms: queue 1 submission 834 committed whole: timeline signal 834; GPU done to 832, 834 handed to the queue
+[dm] [vk] qtrace -3681.25 ms: present 834
+[dm] [vk] qtrace -3681.15 ms: queue 1 submission 0 (frame 834) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3676.82 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -3675.28 ms: a CPU thread blocks on fence 834
+[dm] [vk] qtrace -3675.20 ms: queue 1 submission 835 (frame 834) taken
+[dm] [vk] qtrace -3672.58 ms: queue 1 submission 835 committed whole: timeline signal 835; GPU done to 833, 835 handed to the queue
+[dm] [vk] qtrace -3672.57 ms: present 835
+[dm] [vk] qtrace -3672.55 ms: queue 1 submission 0 (frame 835) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3668.81 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -3667.56 ms: queue 1 submission 836 (frame 835) taken
+[dm] [vk] qtrace -3665.18 ms: a CPU thread blocks on fence 835
+[dm] [vk] qtrace -3662.00 ms: queue 1 submission 836 committed whole: timeline signal 836; GPU done to 834, 836 handed to the queue
+[dm] [vk] qtrace -3661.98 ms: present 836
+[dm] [vk] qtrace -3661.97 ms: queue 1 submission 0 (frame 836) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3658.74 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -3653.35 ms: queue 1 submission 837 (frame 836) taken
+[dm] [vk] qtrace -3651.05 ms: queue 1 submission 837 committed whole: timeline signal 837; GPU done to 836, 837 handed to the queue
+[dm] [vk] qtrace -3651.05 ms: present 837
+[dm] [vk] qtrace -3648.36 ms: queue 1 submission 0 (frame 837) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3638.41 ms: queue 1 submission 838 (frame 837) taken
+[dm] [vk] qtrace -3635.30 ms: queue 1 submission 838 committed whole: timeline signal 838; GPU done to 837, 838 handed to the queue
+[dm] [vk] qtrace -3635.29 ms: present 838
+[dm] [vk] qtrace -3631.78 ms: queue 1 submission 0 (frame 838) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3622.15 ms: queue 1 submission 839 (frame 838) taken
+[dm] [vk] qtrace -3619.33 ms: queue 1 submission 839 committed whole: timeline signal 839; GPU done to 838, 839 handed to the queue
+[dm] [vk] qtrace -3619.32 ms: present 839
+[dm] [vk] qtrace -3615.23 ms: queue 1 submission 0 (frame 839) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3605.57 ms: queue 1 submission 840 (frame 839) taken
+[dm] [vk] qtrace -3602.53 ms: queue 1 submission 840 committed whole: timeline signal 840; GPU done to 839, 840 handed to the queue
+[dm] [vk] qtrace -3602.52 ms: present 840
+[dm] [vk] qtrace -3598.55 ms: queue 1 submission 0 (frame 840) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3589.80 ms: queue 1 submission 841 (frame 840) taken
+[dm] [vk] qtrace -3587.69 ms: queue 1 submission 841 committed whole: timeline signal 841; GPU done to 840, 841 handed to the queue
+[dm] [vk] qtrace -3587.68 ms: present 841
+[dm] [vk] qtrace -3581.92 ms: queue 1 submission 0 (frame 841) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3572.92 ms: queue 1 submission 842 (frame 841) taken
+[dm] [vk] qtrace -3569.15 ms: queue 1 submission 842 committed whole: timeline signal 842; GPU done to 841, 842 handed to the queue
+[dm] [vk] qtrace -3569.14 ms: present 842
+[dm] [vk] qtrace -3564.88 ms: queue 1 submission 0 (frame 842) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3556.27 ms: queue 1 submission 843 (frame 842) taken
+[dm] [vk] qtrace -3552.90 ms: queue 1 submission 843 committed whole: timeline signal 843; GPU done to 842, 843 handed to the queue
+[dm] [vk] qtrace -3552.88 ms: present 843
+[dm] [vk] qtrace -3548.59 ms: queue 1 submission 0 (frame 843) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3540.02 ms: queue 1 submission 844 (frame 843) taken
+[dm] [vk] qtrace -3536.78 ms: queue 1 submission 844 committed whole: timeline signal 844; GPU done to 843, 844 handed to the queue
+[dm] [vk] qtrace -3536.77 ms: present 844
+[dm] [vk] qtrace -3531.96 ms: queue 1 submission 0 (frame 844) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3519.43 ms: queue 1 submission 845 (frame 844) taken
+[dm] [vk] qtrace -3505.86 ms: queue 1 submission 845 committed whole: timeline signal 845; GPU done to 844, 845 handed to the queue
+[dm] [vk] qtrace -3505.85 ms: present 845
+[dm] [vk] qtrace -3505.58 ms: queue 1 submission 0 (frame 845) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3505.58 ms: queue 1 submission 846 (frame 845) taken
+[dm] [vk] qtrace -3503.62 ms: queue 1 submission 846 committed whole: timeline signal 846; GPU done to 844, 846 handed to the queue
+[dm] [vk] qtrace -3503.61 ms: present 846
+[dm] [vk] qtrace -3498.68 ms: a CPU thread blocks on fence 845
+[dm] [vk] qtrace -3498.68 ms: queue 1 submission 0 (frame 846) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3498.20 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -3488.97 ms: queue 1 submission 847 (frame 846) taken
+[dm] [vk] qtrace -3485.28 ms: queue 1 submission 847 committed whole: timeline signal 847; GPU done to 846, 847 handed to the queue
+[dm] [vk] qtrace -3485.27 ms: present 847
+[dm] [vk] qtrace -3481.85 ms: queue 1 submission 0 (frame 847) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3472.59 ms: queue 1 submission 848 (frame 847) taken
+[dm] [vk] qtrace -3469.31 ms: queue 1 submission 848 committed whole: timeline signal 848; GPU done to 847, 848 handed to the queue
+[dm] [vk] qtrace -3469.30 ms: present 848
+[dm] [vk] qtrace -3465.23 ms: queue 1 submission 0 (frame 848) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3454.94 ms: queue 1 submission 849 (frame 848) taken
+[dm] [vk] qtrace -3450.64 ms: queue 1 submission 849 committed whole: timeline signal 849; GPU done to 848, 849 handed to the queue
+[dm] [vk] qtrace -3450.63 ms: present 849
+[dm] [vk] qtrace -3448.50 ms: queue 1 submission 0 (frame 849) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3438.80 ms: queue 1 submission 850 (frame 849) taken
+[dm] [vk] qtrace -3434.33 ms: queue 1 submission 850 committed whole: timeline signal 850; GPU done to 849, 850 handed to the queue
+[dm] [vk] qtrace -3434.31 ms: present 850
+[dm] [vk] qtrace -3431.66 ms: queue 1 submission 0 (frame 850) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3422.33 ms: queue 1 submission 851 (frame 850) taken
+[dm] [vk] qtrace -3418.32 ms: queue 1 submission 851 committed whole: timeline signal 851; GPU done to 850, 851 handed to the queue
+[dm] [vk] qtrace -3418.31 ms: present 851
+[dm] [vk] qtrace -3415.22 ms: queue 1 submission 0 (frame 851) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3406.33 ms: queue 1 submission 852 (frame 851) taken
+[dm] [vk] qtrace -3402.24 ms: queue 1 submission 852 committed whole: timeline signal 852; GPU done to 851, 852 handed to the queue
+[dm] [vk] qtrace -3402.22 ms: present 852
+[dm] [vk] qtrace -3398.49 ms: queue 1 submission 0 (frame 852) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3389.25 ms: queue 1 submission 853 (frame 852) taken
+[dm] [vk] qtrace -3384.57 ms: queue 1 submission 853 committed whole: timeline signal 853; GPU done to 852, 853 handed to the queue
+[dm] [vk] qtrace -3384.56 ms: present 853
+[dm] [vk] qtrace -3381.85 ms: queue 1 submission 0 (frame 853) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3373.27 ms: queue 1 submission 854 (frame 853) taken
+[dm] [vk] qtrace -3369.27 ms: queue 1 submission 854 committed whole: timeline signal 854; GPU done to 853, 854 handed to the queue
+[dm] [vk] qtrace -3369.26 ms: present 854
+[dm] [vk] qtrace -3365.20 ms: queue 1 submission 0 (frame 854) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3356.45 ms: queue 1 submission 855 (frame 854) taken
+[dm] [vk] qtrace -3353.10 ms: queue 1 submission 855 committed whole: timeline signal 855; GPU done to 854, 855 handed to the queue
+[dm] [vk] qtrace -3353.09 ms: present 855
+[dm] [vk] qtrace -3348.54 ms: queue 1 submission 0 (frame 855) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3339.62 ms: queue 1 submission 856 (frame 855) taken
+[dm] [vk] qtrace -3334.60 ms: queue 1 submission 856 committed whole: timeline signal 856; GPU done to 855, 856 handed to the queue
+[dm] [vk] qtrace -3334.59 ms: present 856
+[dm] [vk] qtrace -3331.77 ms: queue 1 submission 0 (frame 856) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3322.97 ms: queue 1 submission 857 (frame 856) taken
+[dm] [vk] qtrace -3319.04 ms: queue 1 submission 857 committed whole: timeline signal 857; GPU done to 856, 857 handed to the queue
+[dm] [vk] qtrace -3319.03 ms: present 857
+[dm] [vk] qtrace -3315.20 ms: queue 1 submission 0 (frame 857) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3306.26 ms: queue 1 submission 858 (frame 857) taken
+[dm] [vk] qtrace -3302.03 ms: queue 1 submission 858 committed whole: timeline signal 858; GPU done to 857, 858 handed to the queue
+[dm] [vk] qtrace -3302.01 ms: present 858
+[dm] [vk] qtrace -3298.54 ms: queue 1 submission 0 (frame 858) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3290.32 ms: queue 1 submission 859 (frame 858) taken
+[dm] [vk] qtrace -3286.34 ms: queue 1 submission 859 committed whole: timeline signal 859; GPU done to 858, 859 handed to the queue
+[dm] [vk] qtrace -3286.33 ms: present 859
+[dm] [vk] qtrace -3281.92 ms: queue 1 submission 0 (frame 859) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3273.00 ms: queue 1 submission 860 (frame 859) taken
+[dm] [vk] qtrace -3268.50 ms: queue 1 submission 860 committed whole: timeline signal 860; GPU done to 859, 860 handed to the queue
+[dm] [vk] qtrace -3268.49 ms: present 860
+[dm] [vk] qtrace -3264.96 ms: queue 1 submission 0 (frame 860) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3257.29 ms: queue 1 submission 861 (frame 860) taken
+[dm] [vk] qtrace -3254.66 ms: queue 1 submission 861 committed whole: timeline signal 861; GPU done to 860, 861 handed to the queue
+[dm] [vk] qtrace -3254.65 ms: present 861
+[dm] [vk] qtrace -3248.62 ms: queue 1 submission 0 (frame 861) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3239.79 ms: queue 1 submission 862 (frame 861) taken
+[dm] [vk] qtrace -3235.14 ms: queue 1 submission 862 committed whole: timeline signal 862; GPU done to 861, 862 handed to the queue
+[dm] [vk] qtrace -3235.13 ms: present 862
+[dm] [vk] qtrace -3231.71 ms: queue 1 submission 0 (frame 862) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3223.56 ms: queue 1 submission 863 (frame 862) taken
+[dm] [vk] qtrace -3220.25 ms: queue 1 submission 863 committed whole: timeline signal 863; GPU done to 862, 863 handed to the queue
+[dm] [vk] qtrace -3220.23 ms: present 863
+[dm] [vk] qtrace -3215.21 ms: queue 1 submission 0 (frame 863) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3206.80 ms: queue 1 submission 864 (frame 863) taken
+[dm] [vk] qtrace -3203.78 ms: queue 1 submission 864 committed whole: timeline signal 864; GPU done to 863, 864 handed to the queue
+[dm] [vk] qtrace -3203.77 ms: present 864
+[dm] [vk] qtrace -3198.47 ms: queue 1 submission 0 (frame 864) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3189.73 ms: queue 1 submission 865 (frame 864) taken
+[dm] [vk] qtrace -3172.65 ms: queue 1 submission 865 committed whole: timeline signal 865; GPU done to 864, 865 handed to the queue
+[dm] [vk] qtrace -3172.57 ms: present 865
+[dm] [vk] qtrace -3172.53 ms: queue 1 submission 0 (frame 865) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3172.52 ms: queue 1 submission 866 (frame 865) taken
+[dm] [vk] qtrace -3168.61 ms: queue 1 submission 866 committed whole: timeline signal 866; GPU done to 864, 866 handed to the queue
+[dm] [vk] qtrace -3168.59 ms: present 866
+[dm] [vk] qtrace -3165.25 ms: queue 1 submission 0 (frame 866) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3156.62 ms: queue 1 submission 867 (frame 866) taken
+[dm] [vk] qtrace -3153.17 ms: queue 1 submission 867 committed whole: timeline signal 867; GPU done to 866, 867 handed to the queue
+[dm] [vk] qtrace -3153.16 ms: present 867
+[dm] [vk] qtrace -3148.44 ms: queue 1 submission 0 (frame 867) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3140.60 ms: queue 1 submission 868 (frame 867) taken
+[dm] [vk] qtrace -3136.96 ms: queue 1 submission 868 committed whole: timeline signal 868; GPU done to 867, 868 handed to the queue
+[dm] [vk] qtrace -3136.95 ms: present 868
+[dm] [vk] qtrace -3131.60 ms: queue 1 submission 0 (frame 868) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3123.60 ms: queue 1 submission 869 (frame 868) taken
+[dm] [vk] qtrace -3118.48 ms: queue 1 submission 869 committed whole: timeline signal 869; GPU done to 868, 869 handed to the queue
+[dm] [vk] qtrace -3118.47 ms: present 869
+[dm] [vk] qtrace -3115.21 ms: queue 1 submission 0 (frame 869) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3106.82 ms: queue 1 submission 870 (frame 869) taken
+[dm] [vk] qtrace -3104.22 ms: queue 1 submission 870 committed whole: timeline signal 870; GPU done to 869, 870 handed to the queue
+[dm] [vk] qtrace -3104.21 ms: present 870
+[dm] [vk] qtrace -3098.64 ms: queue 1 submission 0 (frame 870) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3089.83 ms: queue 1 submission 871 (frame 870) taken
+[dm] [vk] qtrace -3085.86 ms: queue 1 submission 871 committed whole: timeline signal 871; GPU done to 870, 871 handed to the queue
+[dm] [vk] qtrace -3085.84 ms: present 871
+[dm] [vk] qtrace -3081.85 ms: queue 1 submission 0 (frame 871) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3073.84 ms: queue 1 submission 872 (frame 871) taken
+[dm] [vk] qtrace -3068.97 ms: queue 1 submission 872 committed whole: timeline signal 872; GPU done to 871, 872 handed to the queue
+[dm] [vk] qtrace -3068.96 ms: present 872
+[dm] [vk] qtrace -3065.21 ms: queue 1 submission 0 (frame 872) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3056.63 ms: queue 1 submission 873 (frame 872) taken
+[dm] [vk] qtrace -3053.54 ms: queue 1 submission 873 committed whole: timeline signal 873; GPU done to 872, 873 handed to the queue
+[dm] [vk] qtrace -3053.53 ms: present 873
+[dm] [vk] qtrace -3048.56 ms: queue 1 submission 0 (frame 873) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3040.71 ms: queue 1 submission 874 (frame 873) taken
+[dm] [vk] qtrace -3036.47 ms: queue 1 submission 874 committed whole: timeline signal 874; GPU done to 873, 874 handed to the queue
+[dm] [vk] qtrace -3036.46 ms: present 874
+[dm] [vk] qtrace -3031.19 ms: queue 1 submission 0 (frame 874) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3022.93 ms: queue 1 submission 875 (frame 874) taken
+[dm] [vk] qtrace -3018.24 ms: queue 1 submission 875 committed whole: timeline signal 875; GPU done to 874, 875 handed to the queue
+[dm] [vk] qtrace -3018.22 ms: present 875
+[dm] [vk] qtrace -3015.22 ms: queue 1 submission 0 (frame 875) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -3008.16 ms: queue 1 submission 876 (frame 875) taken
+[dm] [vk] qtrace -3004.20 ms: queue 1 submission 876 committed whole: timeline signal 876; GPU done to 875, 876 handed to the queue
+[dm] [vk] qtrace -3004.18 ms: present 876
+[dm] [vk] qtrace -2998.45 ms: queue 1 submission 0 (frame 876) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2990.88 ms: queue 1 submission 877 (frame 876) taken
+[dm] [vk] qtrace -2987.19 ms: queue 1 submission 877 committed whole: timeline signal 877; GPU done to 876, 877 handed to the queue
+[dm] [vk] qtrace -2987.18 ms: present 877
+[dm] [vk] qtrace -2981.71 ms: queue 1 submission 0 (frame 877) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2844.56 ms: queue 1 submission 878 (frame 877) taken
+[dm] [vk] qtrace -2840.79 ms: queue 1 submission 878 committed whole: timeline signal 878; GPU done to 877, 878 handed to the queue
+[dm] [vk] qtrace -2840.78 ms: present 878
+[dm] [vk] qtrace -2840.75 ms: queue 1 submission 0 (frame 878) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2840.38 ms: a CPU thread blocks on fence 878
+[dm] [vk] qtrace -2838.94 ms: queue 1 submission 879 (frame 878) taken
+[dm] [vk] qtrace -2834.08 ms: queue 1 submission 879 committed whole: timeline signal 879; GPU done to 877, 879 handed to the queue
+[dm] [vk] qtrace -2834.07 ms: present 879
+[dm] [vk] qtrace -2834.01 ms: queue 1 submission 0 (frame 879) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2830.86 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -2829.96 ms: a CPU thread blocks on fence 879
+[dm] [vk] qtrace -2829.91 ms: queue 1 submission 880 (frame 879) taken
+[dm] [vk] qtrace -2828.62 ms: queue 1 submission 880 committed whole: timeline signal 880; GPU done to 878, 880 handed to the queue
+[dm] [vk] qtrace -2828.62 ms: present 880
+[dm] [vk] qtrace -2828.57 ms: queue 1 submission 0 (frame 880) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2819.55 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -2818.89 ms: queue 1 submission 881 (frame 880) taken
+[dm] [vk] qtrace -2818.81 ms: a CPU thread blocks on fence 880
+[dm] [vk] qtrace -2817.01 ms: queue 1 submission 881 committed whole: timeline signal 881; GPU done to 879, 881 handed to the queue
+[dm] [vk] qtrace -2817.00 ms: present 881
+[dm] [vk] qtrace -2816.97 ms: queue 1 submission 0 (frame 881) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2811.73 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -2810.92 ms: queue 1 submission 882 (frame 881) taken
+[dm] [vk] qtrace -2809.22 ms: queue 1 submission 882 committed whole: timeline signal 882; GPU done to 880, 882 handed to the queue
+[dm] [vk] qtrace -2809.22 ms: present 882
+[dm] [vk] qtrace -2808.46 ms: a CPU thread blocks on fence 881
+[dm] [vk] qtrace -2808.40 ms: queue 1 submission 0 (frame 882) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2803.81 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -2802.05 ms: queue 1 submission 883 (frame 882) taken
+[dm] [vk] qtrace -2799.50 ms: queue 1 submission 883 committed whole: timeline signal 883; GPU done to 881, 883 handed to the queue
+[dm] [vk] qtrace -2799.49 ms: present 883
+[dm] [vk] qtrace -2791.66 ms: queue 1 submission 0 (frame 883) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2790.56 ms: queue 1 submission 884 (frame 883) taken
+[dm] [vk] qtrace -2788.24 ms: queue 1 submission 884 committed whole: timeline signal 884; GPU done to 883, 884 handed to the queue
+[dm] [vk] qtrace -2788.24 ms: present 884
+[dm] [vk] qtrace -2774.92 ms: queue 1 submission 0 (frame 884) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2773.67 ms: queue 1 submission 885 (frame 884) taken
+[dm] [vk] qtrace -2769.57 ms: queue 1 submission 885 committed whole: timeline signal 885; GPU done to 884, 885 handed to the queue
+[dm] [vk] qtrace -2769.56 ms: present 885
+[dm] [vk] qtrace -2758.39 ms: queue 1 submission 0 (frame 885) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2757.11 ms: queue 1 submission 886 (frame 885) taken
+[dm] [vk] qtrace -2751.31 ms: queue 1 submission 886 committed whole: timeline signal 886; GPU done to 885, 886 handed to the queue
+[dm] [vk] qtrace -2751.30 ms: present 886
+[dm] [vk] qtrace -2741.76 ms: queue 1 submission 0 (frame 886) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2741.02 ms: queue 1 submission 887 (frame 886) taken
+[dm] [vk] qtrace -2739.00 ms: queue 1 submission 887 committed whole: timeline signal 887; GPU done to 886, 887 handed to the queue
+[dm] [vk] qtrace -2739.00 ms: present 887
+[dm] [vk] qtrace -2725.04 ms: queue 1 submission 0 (frame 887) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2723.85 ms: queue 1 submission 888 (frame 887) taken
+[dm] [vk] qtrace -2719.88 ms: queue 1 submission 888 committed whole: timeline signal 888; GPU done to 887, 888 handed to the queue
+[dm] [vk] qtrace -2719.86 ms: present 888
+[dm] [vk] qtrace -2708.38 ms: queue 1 submission 0 (frame 888) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2707.13 ms: queue 1 submission 889 (frame 888) taken
+[dm] [vk] qtrace -2703.70 ms: queue 1 submission 889 committed whole: timeline signal 889; GPU done to 888, 889 handed to the queue
+[dm] [vk] qtrace -2703.69 ms: present 889
+[dm] [vk] qtrace -2691.70 ms: queue 1 submission 0 (frame 889) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2690.51 ms: queue 1 submission 890 (frame 889) taken
+[dm] [vk] qtrace -2686.18 ms: queue 1 submission 890 committed whole: timeline signal 890; GPU done to 889, 890 handed to the queue
+[dm] [vk] qtrace -2686.17 ms: present 890
+[dm] [vk] qtrace -2674.99 ms: queue 1 submission 0 (frame 890) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2672.94 ms: queue 1 submission 891 (frame 890) taken
+[dm] [vk] qtrace -2665.99 ms: queue 1 submission 891 committed whole: timeline signal 891; GPU done to 890, 891 handed to the queue
+[dm] [vk] qtrace -2665.98 ms: present 891
+[dm] [vk] qtrace -2657.67 ms: queue 1 submission 0 (frame 891) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2656.21 ms: queue 1 submission 892 (frame 891) taken
+[dm] [vk] qtrace -2652.62 ms: queue 1 submission 892 committed whole: timeline signal 892; GPU done to 891, 892 handed to the queue
+[dm] [vk] qtrace -2652.61 ms: present 892
+[dm] [vk] qtrace -2641.58 ms: queue 1 submission 0 (frame 892) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2640.67 ms: queue 1 submission 893 (frame 892) taken
+[dm] [vk] qtrace -2638.28 ms: queue 1 submission 893 committed whole: timeline signal 893; GPU done to 892, 893 handed to the queue
+[dm] [vk] qtrace -2638.28 ms: present 893
+[dm] [vk] qtrace -2624.97 ms: queue 1 submission 0 (frame 893) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2623.32 ms: queue 1 submission 894 (frame 893) taken
+[dm] [vk] qtrace -2617.53 ms: queue 1 submission 894 committed whole: timeline signal 894; GPU done to 893, 894 handed to the queue
+[dm] [vk] qtrace -2617.52 ms: present 894
+[dm] [vk] qtrace -2608.21 ms: queue 1 submission 0 (frame 894) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2606.84 ms: queue 1 submission 895 (frame 894) taken
+[dm] [vk] qtrace -2602.31 ms: queue 1 submission 895 committed whole: timeline signal 895; GPU done to 894, 895 handed to the queue
+[dm] [vk] qtrace -2602.29 ms: present 895
+[dm] [vk] qtrace -2591.35 ms: queue 1 submission 0 (frame 895) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2589.99 ms: queue 1 submission 896 (frame 895) taken
+[dm] [vk] qtrace -2585.90 ms: queue 1 submission 896 committed whole: timeline signal 896; GPU done to 895, 896 handed to the queue
+[dm] [vk] qtrace -2585.89 ms: present 896
+[dm] [vk] qtrace -2575.03 ms: queue 1 submission 0 (frame 896) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2573.63 ms: queue 1 submission 897 (frame 896) taken
+[dm] [vk] qtrace -2567.45 ms: queue 1 submission 897 committed whole: timeline signal 897; GPU done to 896, 897 handed to the queue
+[dm] [vk] qtrace -2567.43 ms: present 897
+[dm] [vk] qtrace -2558.31 ms: queue 1 submission 0 (frame 897) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2556.67 ms: queue 1 submission 898 (frame 897) taken
+[dm] [vk] qtrace -2550.94 ms: queue 1 submission 898 committed whole: timeline signal 898; GPU done to 897, 898 handed to the queue
+[dm] [vk] qtrace -2550.93 ms: present 898
+[dm] [vk] qtrace -2541.14 ms: queue 1 submission 0 (frame 898) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2538.71 ms: queue 1 submission 899 (frame 898) taken
+[dm] [vk] qtrace -2534.21 ms: queue 1 submission 899 committed whole: timeline signal 899; GPU done to 898, 899 handed to the queue
+[dm] [vk] qtrace -2534.19 ms: present 899
+[dm] [vk] qtrace -2524.97 ms: queue 1 submission 0 (frame 899) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2523.23 ms: queue 1 submission 900 (frame 899) taken
+[dm] [vk] qtrace -2517.55 ms: queue 1 submission 900 committed whole: timeline signal 900; GPU done to 899, 900 handed to the queue
+[dm] [vk] qtrace -2517.53 ms: present 900
+[dm] [vk] qtrace -2508.05 ms: queue 1 submission 0 (frame 900) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2506.89 ms: queue 1 submission 901 (frame 900) taken
+[dm] [vk] qtrace -2502.68 ms: queue 1 submission 901 committed whole: timeline signal 901; GPU done to 900, 901 handed to the queue
+[dm] [vk] qtrace -2502.66 ms: present 901
+[dm] [vk] qtrace -2491.66 ms: queue 1 submission 0 (frame 901) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2490.48 ms: queue 1 submission 902 (frame 901) taken
+[dm] [vk] qtrace -2485.63 ms: queue 1 submission 902 committed whole: timeline signal 902; GPU done to 901, 902 handed to the queue
+[dm] [vk] qtrace -2485.63 ms: present 902
+[dm] [vk] qtrace -2474.49 ms: queue 1 submission 0 (frame 902) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2471.55 ms: queue 1 submission 903 (frame 902) taken
+[dm] [vk] qtrace -2468.78 ms: queue 1 submission 903 committed whole: timeline signal 903; GPU done to 902, 903 handed to the queue
+[dm] [vk] qtrace -2468.77 ms: present 903
+[dm] [vk] qtrace -2458.23 ms: queue 1 submission 0 (frame 903) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2456.09 ms: queue 1 submission 904 (frame 903) taken
+[dm] [vk] qtrace -2451.47 ms: queue 1 submission 904 committed whole: timeline signal 904; GPU done to 903, 904 handed to the queue
+[dm] [vk] qtrace -2451.45 ms: present 904
+[dm] [vk] qtrace -2441.67 ms: queue 1 submission 0 (frame 904) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2440.48 ms: queue 1 submission 905 (frame 904) taken
+[dm] [vk] qtrace -2434.46 ms: queue 1 submission 905 committed whole: timeline signal 905; GPU done to 904, 905 handed to the queue
+[dm] [vk] qtrace -2434.43 ms: present 905
+[dm] [vk] qtrace -2425.06 ms: queue 1 submission 0 (frame 905) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2422.58 ms: queue 1 submission 906 (frame 905) taken
+[dm] [vk] qtrace -2417.58 ms: queue 1 submission 906 committed whole: timeline signal 906; GPU done to 905, 906 handed to the queue
+[dm] [vk] qtrace -2417.56 ms: present 906
+[dm] [vk] qtrace -2408.28 ms: queue 1 submission 0 (frame 906) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2406.81 ms: queue 1 submission 907 (frame 906) taken
+[dm] [vk] qtrace -2401.26 ms: queue 1 submission 907 committed whole: timeline signal 907; GPU done to 906, 907 handed to the queue
+[dm] [vk] qtrace -2401.24 ms: present 907
+[dm] [vk] qtrace -2391.71 ms: queue 1 submission 0 (frame 907) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2390.63 ms: queue 1 submission 908 (frame 907) taken
+[dm] [vk] qtrace -2386.19 ms: queue 1 submission 908 committed whole: timeline signal 908; GPU done to 907, 908 handed to the queue
+[dm] [vk] qtrace -2386.18 ms: present 908
+[dm] [vk] qtrace -2374.68 ms: queue 1 submission 0 (frame 908) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2373.38 ms: queue 1 submission 909 (frame 908) taken
+[dm] [vk] qtrace -2369.08 ms: queue 1 submission 909 committed whole: timeline signal 909; GPU done to 908, 909 handed to the queue
+[dm] [vk] qtrace -2369.07 ms: present 909
+[dm] [vk] qtrace -2358.32 ms: queue 1 submission 0 (frame 909) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2356.60 ms: queue 1 submission 910 (frame 909) taken
+[dm] [vk] qtrace -2352.04 ms: queue 1 submission 910 committed whole: timeline signal 910; GPU done to 909, 910 handed to the queue
+[dm] [vk] qtrace -2352.03 ms: present 910
+[dm] [vk] qtrace -2341.61 ms: queue 1 submission 0 (frame 910) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2338.72 ms: queue 1 submission 911 (frame 910) taken
+[dm] [vk] qtrace -2333.04 ms: queue 1 submission 911 committed whole: timeline signal 911; GPU done to 910, 911 handed to the queue
+[dm] [vk] qtrace -2333.02 ms: present 911
+[dm] [vk] qtrace -2324.99 ms: queue 1 submission 0 (frame 911) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -2322.88 ms: queue 1 submission 912 (frame 911) taken
+[dm] [vk] qtrace -2317.32 ms: queue 1 submission 912 committed whole: timeline signal 912; GPU done to 911, 912 handed to the queue
+[dm] [vk] qtrace -2317.30 ms: present 912
+[dm] [vk] qtrace -2308.26 ms: queue 1 submission 0 (frame 912) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1870.88 ms: queue 1 submission 913 (frame 912) taken
+[dm] [vk] qtrace -1865.40 ms: queue 1 submission 913 committed whole: timeline signal 913; GPU done to 912, 913 handed to the queue
+[dm] [vk] qtrace -1865.36 ms: present 913
+[dm] [vk] qtrace -1861.66 ms: queue 1 submission 0 (frame 913) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1861.65 ms: queue 1 submission 914 (frame 913) taken
+[dm] [vk] qtrace -1861.53 ms: a CPU thread blocks on fence 913
+[dm] [vk] qtrace -1857.82 ms: queue 1 submission 914 committed whole: timeline signal 914; GPU done to 912, 914 handed to the queue
+[dm] [vk] qtrace -1857.82 ms: present 914
+[dm] [vk] qtrace -1857.77 ms: queue 1 submission 0 (frame 914) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1853.85 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -1852.97 ms: queue 1 submission 915 (frame 914) taken
+[dm] [vk] qtrace -1852.89 ms: a CPU thread blocks on fence 914
+[dm] [vk] qtrace -1850.57 ms: queue 1 submission 915 committed whole: timeline signal 915; GPU done to 913, 915 handed to the queue
+[dm] [vk] qtrace -1850.55 ms: present 915
+[dm] [vk] qtrace -1850.44 ms: queue 1 submission 0 (frame 915) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1843.76 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -1842.47 ms: queue 1 submission 916 (frame 915) taken
+[dm] [vk] qtrace -1842.35 ms: a CPU thread blocks on fence 915
+[dm] [vk] qtrace -1841.62 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -1839.34 ms: queue 1 submission 916 committed whole: timeline signal 916; GPU done to 915, 916 handed to the queue
+[dm] [vk] qtrace -1839.33 ms: present 916
+[dm] [vk] qtrace -1839.32 ms: queue 1 submission 0 (frame 916) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1839.32 ms: queue 1 submission 917 (frame 916) taken
+[dm] [vk] qtrace -1837.52 ms: queue 1 submission 917 committed whole: timeline signal 917; GPU done to 915, 917 handed to the queue
+[dm] [vk] qtrace -1837.52 ms: present 917
+[dm] [vk] qtrace -1837.30 ms: a CPU thread blocks on fence 916
+[dm] [vk] qtrace -1837.29 ms: queue 1 submission 0 (frame 917) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1834.83 ms: a CPU thread's fence wait ended
+[dm] [vk] qtrace -1834.37 ms: queue 1 submission 918 (frame 917) taken
+[dm] [vk] qtrace -1832.56 ms: queue 1 submission 918 committed whole: timeline signal 918; GPU done to 916, 918 handed to the queue
+[dm] [vk] qtrace -1832.56 ms: present 918
+[dm] [vk] qtrace -1820.42 ms: queue 1 submission 0 (frame 918) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1816.20 ms: queue 1 submission 919 (frame 918) taken
+[dm] [vk] qtrace -1813.91 ms: queue 1 submission 919 committed whole: timeline signal 919; GPU done to 918, 919 handed to the queue
+[dm] [vk] qtrace -1813.90 ms: present 919
+[dm] [vk] qtrace -1803.81 ms: queue 1 submission 0 (frame 919) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1367.27 ms: queue 1 submission 920 (frame 919) taken
+[dm] [vk] qtrace -1362.58 ms: queue 1 submission 920 committed whole: timeline signal 920; GPU done to 919, 920 handed to the queue
+[dm] [vk] qtrace -1362.56 ms: present 920
+[dm] [vk] qtrace -1362.00 ms: queue 1 submission 0 (frame 920) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1080.31 ms: queue 1 submission 921 (frame 920) taken
+[dm] [vk] qtrace -1077.93 ms: pool table slot 268 of binding 0 now holds view 0x77859dc590 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1070.99 ms: pool table slot 610 of binding 0 now holds view 0x7785a6d2b0 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1068.14 ms: pool table slot 583 of binding 0 now holds view 0x77859b8370 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1066.01 ms: pool table slot 600 of binding 0 now holds view 0x7785a35610 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1061.96 ms: pool table slot 602 of binding 0 now holds view 0x7785a27a60 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1059.80 ms: pool table slot 591 of binding 0 now holds view 0x7785a14b70 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1059.08 ms: pool table slot 595 of binding 0 now holds view 0x7785a4ed10 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1056.45 ms: pool table slot 603 of binding 0 now holds view 0x77859e7c40 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1053.67 ms: pool table slot 587 of binding 0 now holds view 0x77859ee6a0 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1045.72 ms: pool table slot 661 of binding 0 now holds view 0x7785985320 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1040.76 ms: pool table slot 654 of binding 0 now holds view 0x7785a1a100 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1037.02 ms: pool table slot 652 of binding 0 now holds view 0x7785a60040 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1035.88 ms: submission 921: part 1 handed to the queue (a part split)
+[dm] [vk] qtrace -1030.01 ms: pool table slot 607 of binding 0 now holds view 0x7785a06430 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1019.60 ms: submission 921: part 2 handed to the queue (a part split)
+[dm] [vk] qtrace -1014.08 ms: pool table slot 639 of binding 0 now holds view 0x7785a5f260 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1011.37 ms: pool table slot 635 of binding 0 now holds view 0x778597e670 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1008.58 ms: pool table slot 597 of binding 0 now holds view 0x77859aaa10 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1006.62 ms: pool table slot 589 of binding 0 now holds view 0x7785a08490 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1004.31 ms: pool table slot 586 of binding 0 now holds view 0x77859d7250 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1002.03 ms: pool table slot 593 of binding 0 now holds view 0x77859d6db0 instead of 0x77858f71f0 (written at a binding)
+[dm] [vk] qtrace -1001.61 ms: queue 1 submission 921 committed whole: timeline signal 921; GPU done to 920, 921 handed to the queue
+[dm] [vk] qtrace -1001.57 ms: present 921
+[dm] [vk] qtrace -1001.52 ms: queue 1 submission 0 (frame 921) taken (a queue-level wait for a fence)
+[dm] [vk] qtrace -1001.52 ms: queue 1 submission 922 (frame 921) taken
+[dm] [vk] qtrace -1001.07 ms: a CPU thread blocks on fence 921
+[dm] [vk] qtrace -997.72 ms: queue 1 submission 922 committed whole: timeline signal 922; GPU done to 920, 922 handed to the queue
+[dm] [vk] qtrace -997.71 ms: present 922
+[dm] [vk] qtrace -997.68 ms: queue 1 submission 0 (frame 922) taken (a queue-level wait for a fence)
+[dm] [vk] GPU hang: the driver reports no fault details (VK_EXT_device_fault not on this device)
+[dm] [RED] vk: GPU hang: the host exits (DM_VK_HANG_EXIT=0 runs on without the GPU)
+[dm] received GPU hang: graceful exit
+[dm] [vk] compute cache report: preparation hit=3 miss=0 unknown=0 typed=0 create_ms=0.4 failed=0
+[dm] [RED] graceful exit not done in 1.5 seconds, exiting at once
+[exit] Android's exit info for this run's process: reason 1 exit_self, status 0, importance 100, PSS 0 MB, RSS 0 MB, at 1797915373601 (written by the launcher at its next look)
