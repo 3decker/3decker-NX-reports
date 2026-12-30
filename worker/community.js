@@ -1,11 +1,16 @@
-// GET /community.tsv (app 1.7.0+, NOT DEPLOYED YET): what players report per game, in the format of the app's community.tsv
+// GET /community.tsv (app 1.7.0+): what players report per game, in the format of the app's community.tsv
 // (tools/compat/community.py in 3decker-NX: the same columns, the same rules), so the app's Does my game work? (GameFinder) can take a newer one than
 // the snapshot its APK carries, once a day at most. Only what the app filled in is read: counts, stars, average fps, app version, GPU and phone model.
 // Never a driver's maker handle, settings, the player's text or the author. Kept an hour in Cloudflare's cache. The request carries nothing of the
 // player (the app sends no header but its User-Agent).
 //
+// The older reports come from snapshot.js, the newer ones from GitHub (reports.js).
+//
 // Differences from community.py: a report without a title ID is kept by console and name (the Worker has no profile names to match it with), and the
 // older "It works on my device" issues of 3decker-NX are not read (the APK's snapshot has them).
+
+import { readReports, kept, fromRow, stateHeaders } from "./reports.js";
+import { SNAPSHOT, COMMUNITY_FIELDS } from "./snapshot.js";
 
 const MARK = "# 3decker-NX: what players report";
 const COLUMNS = ["id", "console", "name", "works", "problems", "fails", "stars", "fps", "last", "gpus", "devices", "elsewhere_yes", "elsewhere_no",
@@ -50,7 +55,7 @@ export function report(issue) {
     gpu: gpuName(b.gpu), device: cell(b.device), elsewhere: elsewhere(b.works_elsewhere), result: b.result || "" };
 }
 
-export function communityTsv(reports, when) {
+export function communityTsv(reports, when, gap = null) {
   const games = new Map();
   for (const r of reports) {
     const key = r.id || r.console + "|" + fold(r.name);
@@ -75,8 +80,14 @@ export function communityTsv(reports, when) {
     fps: g.fps.length ? String(Math.round(g.fps.reduce((a, b) => a + b, 0) / g.fps.length)) : "-",
     last: g.last || g.any || "-", gpus: top(g.gpus, 12), devices: top(g.devices, 3) }));
   rows.sort((a, b) => (a.works === 0) - (b.works === 0) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()) || a.id.localeCompare(b.id));
-  return [`${MARK}, per game (GameFinder), written by the reports Worker from the reports. Snapshot ${when}.`, COLUMNS.join("\t"),
+  return [`${MARK}, per game (GameFinder), written by the reports Worker from the reports. Snapshot ${when}.${gap ? ` INCOMPLETE: up to ${gap.count} reports (#${gap.from} to #${gap.to}) are not counted.` : ""}`, COLUMNS.join("\t"),
     ...rows.map(r => COLUMNS.map(c => String(r[c]).replace(/\t/g, " ")).join("\t"))].join("\n") + "\n";
+}
+
+async function unread(cache, lastKey) {
+  const last = await cache.match(lastKey);
+  if (last) return new Response(last.body, { headers: { "Content-Type": "text/tab-separated-values; charset=utf-8", "Cache-Control": "public, max-age=60" } });
+  return new Response("unavailable\n", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
 export async function communityPage(req, env, ctx, repo) {
@@ -84,23 +95,21 @@ export async function communityPage(req, env, ctx, repo) {
   const key = new Request("https://community.cache/v1");
   const hit = await cache.match(key);
   if (hit) return hit;
-  const reports = [];
+  const failKey = new Request("https://community.cache/failed"), lastKey = new Request("https://community.cache/last");
+  if (await cache.match(failKey)) return unread(cache, lastKey);
+  const more = await kept(env);
+  let state;
   try {
-    for (let page = 1; page <= 10; page++) {
-      const r = await fetch(`https://api.github.com/repos/${repo}/issues?state=all&per_page=100&page=${page}`, {
-        headers: { "Authorization": `Bearer ${env.GITHUB_TOKEN}`, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "3decker-NX-reports-worker" },
-      });
-      if (!r.ok) throw new Error(`github ${r.status}`);
-      const list = await r.json();
-      for (const it of list) { const p = report(it); if (p) reports.push(p); }
-      if (list.length < 100) break;
-    }
+    state = await readReports(env, repo, report, more.to);
   } catch (e) {
-    return new Response("unavailable\n", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+    // GitHub does not answer: not asked again for a minute, and the last good copy (a day at most) is served meanwhile
+    ctx.waitUntil(cache.put(failKey, new Response("failed", { headers: { "Cache-Control": "public, max-age=60" } })));
+    return unread(cache, lastKey);
   }
-  const res = new Response(communityTsv(reports, new Date().toISOString().slice(0, 10)), {
-    headers: { "Content-Type": "text/tab-separated-values; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+  const res = new Response(communityTsv(state.reports.concat(more.rows.map(r => r.m).filter(Boolean).concat(SNAPSHOT.community).map(r => fromRow(COMMUNITY_FIELDS, r))), new Date().toISOString().slice(0, 10), state.gap), {
+    headers: { "Content-Type": "text/tab-separated-values; charset=utf-8", "Cache-Control": "public, max-age=3600", ...stateHeaders(state) },
   });
   ctx.waitUntil(cache.put(key, res.clone()));
+  ctx.waitUntil(cache.put(lastKey, new Response(res.clone().body, { headers: { "Content-Type": "text/tab-separated-values; charset=utf-8", "Cache-Control": "public, max-age=86400" } })));
   return res;
 }
